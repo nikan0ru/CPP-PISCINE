@@ -1,25 +1,27 @@
-#include <iostream>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/10 13:28:41 by yrhandou          #+#    #+#             */
+/*   Updated: 2026/01/11 13:05:24 by yrhandou         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-class Book{
-	public:
-		int	paperCount;
-		std::string color;
-		std::string title{"how to get bitches"};
-		int year{2024};
-		void call();
-};
-void Book::call()
-{
-	std::cout<< "AAAAAAAAAH" << " Now What" << std::endl;
+#include "Student.class.hpp"
 
-}
 
 int main(int argc, char const *argv[])
 {
-	Book b1;
+	Student s1;
+	Student s2("Hamid", "OFPPT",24);
 
-	b1.color = "red";
-	b1.call();
-	std::cout << b1.color << std:: endl;
+	
+	std::cout << s1.Name << std::endl;
+	std::cout << s2.Name << std::endl;
+
 	return 0;
 }
+

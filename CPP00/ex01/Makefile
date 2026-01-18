@@ -4,18 +4,18 @@ CPPFLAGS= -Wall -Wextra -Werror
 
 RM= rm -rf
 
-SRC= megaphone.c
+SRC= PhoneBook.cpp Contact.class.cpp PhoneBook.class.cpp
 
 OBJ= $(SRC:.c=.o)
 
-NAME=megaphone
+NAME=PhoneBook
 
 all: $(NAME)
 
 $(NAME):$(OBJ)
 	$(CPP) $(CPPFLAGS)  $^ -o $@
 
-%.o: %.c
+%.o: %.c Contact.class.hpp PhoneBook.class.hpp
 	$(CPP) $(CPPFLAGS) -c $< $@
 
 clean:
