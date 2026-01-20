@@ -6,40 +6,27 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 12:38:31 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/01/18 15:09:34 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/01/20 18:13:08 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Contact.class.hpp"
 
-Contact::Contact()
-{
-
-}
-Contact::~Contact()
-{
-	this->firstName.clear();
-	this->lastName.clear();
-	this->nickName.clear();
-	this->phoneNumber.clear();
-	this->darkestSecret.clear();
-}
-
 void Contact::getFirstName()
 {
-	std::cout << this->firstName << std::endl;
+	std::cout << std::right << std::setw(10) << this->firstName ;
 	return;
 }
 
 void Contact::getLastName()
 {
-	std::cout << this->lastName << std::endl;
+	std::cout << std::right << std::setw(10) << this->lastName;
 	return;
 }
 
-void Contact::getPhoneNumber()
+void Contact::getNickName()
 {
-	std::cout << this->phoneNumber << std::endl;
+	std::cout << std::right << std::setw(10) << this->nickName;
 	return;
 }
 
@@ -53,6 +40,11 @@ void Contact::setLastName(std::string lName)
 {
 	this->lastName = lName;
 	return;
+}
+
+void Contact::setNickName(std::string Nickname)
+{
+	this->nickName = Nickname;
 }
 
 void Contact::setPhoneNumber(std::string number)

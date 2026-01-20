@@ -2,6 +2,7 @@
 #define CONTACT_CLASS_H
 
 #include <iostream>
+#include <iomanip>
 
 class Contact {
 	private:
@@ -11,15 +12,14 @@ class Contact {
 		std::string nickName;
 		std::string	phoneNumber;
 	public:
-		Contact();
-		~Contact();
 		void 		setFirstName( std::string Fname);
 		void 		setLastName( std::string Lname);
 		void 		getFirstName(void);
 		void 		getLastName(void);
-		void 		getPhoneNumber(void);
+		void 		getNickName(void);
+		void 		setNickName(std::string Nickname);
 		void 		setPhoneNumber(std::string Number);
-		void		setDarketSecret(std::string secret);
+		void		setDarketSecret(std::string Secret);
 
 };
 
