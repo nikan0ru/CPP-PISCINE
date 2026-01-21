@@ -12,13 +12,15 @@ class Contact {
 		std::string nickName;
 		std::string	phoneNumber;
 	public:
+		std::string getFirstName(void);
 		void 		setFirstName( std::string Fname);
+		std::string getLastName(void);
 		void 		setLastName( std::string Lname);
-		void 		getFirstName(void);
-		void 		getLastName(void);
-		void 		getNickName(void);
+		std::string getNickName(void);
 		void 		setNickName(std::string Nickname);
+		std::string	getPhoneNumber(void);
 		void 		setPhoneNumber(std::string Number);
+		std::string	getDarketSecret(void);
 		void		setDarketSecret(std::string Secret);
 
 };

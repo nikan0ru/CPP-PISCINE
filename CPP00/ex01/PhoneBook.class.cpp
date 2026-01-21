@@ -6,7 +6,7 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 12:08:38 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/01/20 18:39:01 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/01/21 11:43:15 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,36 +16,29 @@ PhoneBook::PhoneBook() : ContactCount(0)
 {
 
 }
-PhoneBook::~PhoneBook()
-{
-
-	this->ContactCount = 0;
-}
 void PhoneBook::handleSearch()
 {
 	std::string response;
 	unsigned int i;
 
-	std::cout << "|" << std::setw(10) << "index" << "|" << "first name" << "|" << std::setw(10)  << "last name" << "|" << std::setw(10) <<"nickname" << "|" << std::endl;
+	std::cout << "|" << std::setw(10) << "index" << "|" \
+	<< "first name" << "|" \
+	<< std::setw(10)  << "last name" << "|" \
+	<< std::setw(10) << "nickname" << "|" << std::endl;
 	i = 0;
 	while(i < this->ContactCount)
 	{
-		std::cout  << "|" ;
-		std::cout << std::setw(10) << i;
-		std::cout  << "|" ;
-		this->contacts[i].getFirstName();
-		std::cout  << "|" ;
-		this->contacts[i].getLastName();
-		std::cout  << std::right << "|" ;
-		this->contacts[i].getNickName();
-		std::cout  << std::right << "|" << std::endl;
+		std::cout << "|" << std::setw(10) << i << "|" << \
+	    std::setw(10) << this->contacts[i].getFirstName() << "|" << \
+	    std::setw(10) << this->contacts[i].getLastName() << std::right << "|" << \
+	    std::setw(10) << this->contacts[i].getNickName() << std::right << "|" << std::endl;
 		i++;
 	}
 }
 
-
-void PhoneBook::handleExit()
+int invalidString(std::string response)
 {
+
 
 }
 
@@ -59,13 +52,13 @@ void PhoneBook::handleAdd()
 	while (response.empty())
 	{
 		std::getline(std::cin, response);
-		if(response.empty())
+		if (std::cin.eof())
+			exit(1);
+		if(response.empty() || invalidString())
 		{
 			std::cout << "Empty Value for First Name " << std::endl;
 			std::cout << "Enter The First Name :" << std::endl;
 		}
-		if (std::cin.eof())
-			exit(1);
 	}
 	this->contacts[this->ContactCount].setFirstName(response);
 	response.clear();
@@ -73,6 +66,8 @@ void PhoneBook::handleAdd()
 	while (response.empty())
 	{
 		std::getline(std::cin, response);
+		if (std::cin.eof())
+			exit(1);
 		if(response.empty())
 		{
 			std::cout << "Empty Value For Last Name" << std::endl;
@@ -85,6 +80,8 @@ void PhoneBook::handleAdd()
 	while (response.empty())
 	{
 		std::getline(std::cin, response);
+		if (std::cin.eof())
+			exit(1);
 		if(response.empty())
 		{
 			std::cout << "Empty Value for Nickname" << std::endl;
@@ -97,6 +94,8 @@ void PhoneBook::handleAdd()
 	while (response.empty())
 	{
 		std::getline(std::cin, response);
+		if (std::cin.eof())
+			exit(1);
 		if(response.empty())
 		{
 			std::cout << "Empty Value " << std::endl;
@@ -109,6 +108,8 @@ void PhoneBook::handleAdd()
 	while (response.empty())
 	{
 		std::getline(std::cin, response);
+		if (std::cin.eof())
+			exit(1);
 		if(response.empty())
 		{
 			std::cout << "Empty Value for Darkest Secret" << std::endl;

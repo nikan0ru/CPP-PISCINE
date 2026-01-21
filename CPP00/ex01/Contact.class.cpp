@@ -6,28 +6,35 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 12:38:31 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/01/20 18:13:08 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/01/21 11:42:16 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Contact.class.hpp"
 
-void Contact::getFirstName()
+std::string Contact::getFirstName()
 {
-	std::cout << std::right << std::setw(10) << this->firstName ;
-	return;
+	return this->firstName ;
 }
 
-void Contact::getLastName()
+std::string Contact::getLastName()
 {
-	std::cout << std::right << std::setw(10) << this->lastName;
-	return;
+	return this->lastName;
 }
 
-void Contact::getNickName()
+std::string Contact::getNickName()
 {
-	std::cout << std::right << std::setw(10) << this->nickName;
-	return;
+	return this->nickName;
+}
+
+std::string Contact::getPhoneNumber()
+{
+	return this->phoneNumber;
+}
+
+std::string Contact::getDarketSecret()
+{
+	return this->phoneNumber;
 }
 
 void Contact::setFirstName(std::string fName)
@@ -47,11 +54,13 @@ void Contact::setNickName(std::string Nickname)
 	this->nickName = Nickname;
 }
 
-void Contact::setPhoneNumber(std::string number)
+void Contact::setPhoneNumber(std::string Phone)
 {
-	this->phoneNumber = number;
+	this->phoneNumber = Phone;
 }
-void Contact::setDarketSecret(std::string secret)
+
+void Contact::setDarketSecret(std::string Secret)
 {
-	this->phoneNumber = secret;
+	this->phoneNumber = Secret;
 }
+
