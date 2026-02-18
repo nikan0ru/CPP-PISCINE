@@ -9,8 +9,9 @@ class PhoneBook{
 		unsigned int ContactCount;
 	public:
 	PhoneBook();
-		void handleAdd();
-		void handleSearch();
+		int handleAdd();
+		void handlePrint();
+		void HandleSearch();
 };
 
 #endif

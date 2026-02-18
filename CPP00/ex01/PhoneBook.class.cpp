@@ -6,29 +6,30 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 12:08:38 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/01/21 11:43:15 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/02/18 20:11:29 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Phonebook.class.hpp"
+// #include <unistd.h>
 
 PhoneBook::PhoneBook() : ContactCount(0)
 {
 
 }
-void PhoneBook::handleSearch()
+void PhoneBook::handlePrint()
 {
 	std::string response;
 	unsigned int i;
 
-	std::cout << "|" << std::setw(10) << "index" << "|" \
+	std::cout << std::setw(10) << "index" << "|" \
 	<< "first name" << "|" \
 	<< std::setw(10)  << "last name" << "|" \
 	<< std::setw(10) << "nickname" << "|" << std::endl;
 	i = 0;
 	while(i < this->ContactCount)
 	{
-		std::cout << "|" << std::setw(10) << i << "|" << \
+		std::cout << std::setw(10) << i << "|" << \
 	    std::setw(10) << this->contacts[i].getFirstName() << "|" << \
 	    std::setw(10) << this->contacts[i].getLastName() << std::right << "|" << \
 	    std::setw(10) << this->contacts[i].getNickName() << std::right << "|" << std::endl;
@@ -36,13 +37,24 @@ void PhoneBook::handleSearch()
 	}
 }
 
-int invalidString(std::string response)
+void PhoneBook::HandleSearch()
 {
+	std::string response;
+	int index;
 
+	if(this->ContactCount == 0)
+	{
+		std::cout << "EMPTY PHONEBOOK" << std::endl;
+		return;
+	}
+	std::cout << "Select an index" << std::endl;
+	std::getline(std::cin, response);
+	index = 0 ;
 
 }
 
-void PhoneBook::handleAdd()
+
+int PhoneBook::handleAdd()
 {
 	std::string response;
 
@@ -53,8 +65,8 @@ void PhoneBook::handleAdd()
 	{
 		std::getline(std::cin, response);
 		if (std::cin.eof())
-			exit(1);
-		if(response.empty() || invalidString())
+			return -1;
+		if(response.empty())
 		{
 			std::cout << "Empty Value for First Name " << std::endl;
 			std::cout << "Enter The First Name :" << std::endl;
@@ -67,7 +79,7 @@ void PhoneBook::handleAdd()
 	{
 		std::getline(std::cin, response);
 		if (std::cin.eof())
-			exit(1);
+			return -1;
 		if(response.empty())
 		{
 			std::cout << "Empty Value For Last Name" << std::endl;
@@ -81,7 +93,7 @@ void PhoneBook::handleAdd()
 	{
 		std::getline(std::cin, response);
 		if (std::cin.eof())
-			exit(1);
+			return -1;
 		if(response.empty())
 		{
 			std::cout << "Empty Value for Nickname" << std::endl;
@@ -95,7 +107,7 @@ void PhoneBook::handleAdd()
 	{
 		std::getline(std::cin, response);
 		if (std::cin.eof())
-			exit(1);
+			return -1;
 		if(response.empty())
 		{
 			std::cout << "Empty Value " << std::endl;
@@ -109,7 +121,7 @@ void PhoneBook::handleAdd()
 	{
 		std::getline(std::cin, response);
 		if (std::cin.eof())
-			exit(1);
+			return -1;
 		if(response.empty())
 		{
 			std::cout << "Empty Value for Darkest Secret" << std::endl;
@@ -120,5 +132,5 @@ void PhoneBook::handleAdd()
 	response.clear();
 
 	this->ContactCount += 1;
-	return;
+	return 1;
 }

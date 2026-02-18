@@ -6,7 +6,7 @@ RM= rm -rf
 
 SRC= PhoneBook.cpp Contact.class.cpp PhoneBook.class.cpp
 
-OBJ= $(SRC:.c=.o)
+OBJ= $(SRC:.cpp=.o)
 
 NAME=PhoneBook
 
