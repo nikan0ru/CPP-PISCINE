@@ -20,8 +20,8 @@ class Contact {
 		void 		setNickName(std::string Nickname);
 		std::string	getPhoneNumber(void);
 		void 		setPhoneNumber(std::string Number);
-		std::string	getDarketSecret(void);
-		void		setDarketSecret(std::string Secret);
+		std::string	getDarkestSecret(void);
+		void		setDarkestSecret(std::string Secret);
 
 };
 

@@ -1,11 +1,10 @@
 CPP= c++
 
-CPPFLAGS= -Wall -Wextra -Werror
+CPPFLAGS= -Wall -Wextra -Werror -g
 
 RM= rm -rf
 
-SRC= PhoneBook.cpp Contact.class.cpp PhoneBook.class.cpp
-
+SRC= main.cpp PhoneBook.cpp Contact.cpp
 OBJ= $(SRC:.cpp=.o)
 
 NAME=PhoneBook
@@ -15,7 +14,7 @@ all: $(NAME)
 $(NAME):$(OBJ)
 	$(CPP) $(CPPFLAGS)  $^ -o $@
 
-%.o: %.c Contact.class.hpp PhoneBook.class.hpp
+%.o: %.c Contact.hpp PhoneBook.hpp
 	$(CPP) $(CPPFLAGS) -c $< $@
 
 clean:

@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Contact.class.cpp                                  :+:      :+:    :+:   */
+/*   Contact.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 12:38:31 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/01/21 11:42:16 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/02/23 20:12:07 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Contact.class.hpp"
+#include "Contact.hpp"
 
 std::string Contact::getFirstName()
 {
@@ -32,7 +32,7 @@ std::string Contact::getPhoneNumber()
 	return this->phoneNumber;
 }
 
-std::string Contact::getDarketSecret()
+std::string Contact::getDarkestSecret()
 {
 	return this->phoneNumber;
 }
@@ -59,7 +59,7 @@ void Contact::setPhoneNumber(std::string Phone)
 	this->phoneNumber = Phone;
 }
 
-void Contact::setDarketSecret(std::string Secret)
+void Contact::setDarkestSecret(std::string Secret)
 {
 	this->phoneNumber = Secret;
 }

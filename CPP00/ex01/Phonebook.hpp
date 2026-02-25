@@ -1,16 +1,17 @@
 #ifndef PERSON_CLASS_H
 # define PERSON_CLASS_H
 
-#include "Contact.class.hpp"
+#include "Contact.hpp"
 #include <iomanip>
 
 class PhoneBook{
 		Contact contacts[8];
-		unsigned int ContactCount;
+		int ContactCount;
 	public:
 	PhoneBook();
 		int handleAdd();
-		void handlePrint();
+		void PrintTable();
+		void printContact(Contact cont);
 		void HandleSearch();
 };
 
