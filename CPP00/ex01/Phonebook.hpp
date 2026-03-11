@@ -2,17 +2,17 @@
 # define PERSON_CLASS_H
 
 #include "Contact.hpp"
-#include <iomanip>
 
 class PhoneBook{
 		Contact contacts[8];
 		int ContactCount;
+		int index;
 	public:
 	PhoneBook();
 		int handleAdd();
 		void PrintTable();
 		void printContact(Contact cont);
-		void HandleSearch();
+		int HandleSearch();
 };
 
 #endif

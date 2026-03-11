@@ -6,13 +6,14 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 12:08:38 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/02/23 20:59:08 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/03/11 15:35:57 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Phonebook.hpp"
+#include <cstdlib>
 
-PhoneBook::PhoneBook() : ContactCount(0)
+PhoneBook::PhoneBook() : ContactCount(0), index(0)
 {
 
 }
@@ -65,34 +66,37 @@ int indexCheck(std::string index)
 			return -1;
 		i++;
 	}
-	i = std::atoi(index.c_str());
-	if(i > 7 || i < 0)
+	int number = std::atoi(index.c_str());
+	if(number > 7 || number < 1)
 		return -1;
-	return i;
+	return number;
 }
 
-void PhoneBook::HandleSearch()
+int PhoneBook::HandleSearch()
 {
 	std::string index;
 	int id;
 
+	this->PrintTable();
 	if(this->ContactCount == 0)
 	{
 		std::cout << "EMPTY PHONEBOOK" << std::endl;
-		return;
+		return 0;
 	}
-	this->PrintTable();
 	while(1)
 	{
 		std::cout << "Select an index" << std::endl;
 		std::getline(std::cin, index);
+		if (std::cin.eof())
+			return -1;
 		id = indexCheck(index);
 		if (id == -1 || id > this->ContactCount)
 			std::cout << "Invalid Index" << std::endl;
 		else
 			break;
 	}
-	printContact(this->contacts[id]);
+	printContact(this->contacts[id - 1]);
+	return 1;
 }
 
 
@@ -100,8 +104,6 @@ int PhoneBook::handleAdd()
 {
 	std::string response;
 
-	if(ContactCount >= 8)
-		ContactCount = ContactCount % 8;
 	std::cout << "Enter The First Name :" << std::endl;
 	while (response.empty())
 	{
@@ -114,7 +116,7 @@ int PhoneBook::handleAdd()
 			std::cout << "Enter The First Name :" << std::endl;
 		}
 	}
-	this->contacts[this->ContactCount].setFirstName(response);
+	this->contacts[this->index].setFirstName(response);
 	response.clear();
 	std::cout << "Enter The Last Name :" << std::endl;
 	while (response.empty())
@@ -128,7 +130,7 @@ int PhoneBook::handleAdd()
 			std::cout << "Enter The Last Name :" << std::endl;
 		}
 	}
-	this->contacts[this->ContactCount].setLastName(response);
+	this->contacts[this->index].setLastName(response);
 	response.clear();
 	std::cout << "Enter The Nickname :" << std::endl;
 	while (response.empty())
@@ -142,7 +144,7 @@ int PhoneBook::handleAdd()
 			std::cout << "Enter The Nickname :" << std::endl;
 		}
 	}
-	this->contacts[this->ContactCount].setNickName(response);
+	this->contacts[this->index].setNickName(response);
 	response.clear();
 	std::cout << "Enter The Phone Number :" << std::endl;
 	while (response.empty())
@@ -156,7 +158,7 @@ int PhoneBook::handleAdd()
 			std::cout << "Enter The Phone Number :" << std::endl;
 		}
 	}
-	this->contacts[this->ContactCount].setPhoneNumber(response);
+	this->contacts[this->index].setPhoneNumber(response);
 	response.clear();
 	std::cout << "Enter The Darkest Secret :" << std::endl;
 	while (response.empty())
@@ -170,9 +172,13 @@ int PhoneBook::handleAdd()
 			std::cout << "Enter The Darkest Secret :" << std::endl;
 		}
 	}
-	this->contacts[this->ContactCount].setDarkestSecret(response);
+	this->contacts[this->index].setDarkestSecret(response);
 	response.clear();
 
-	this->ContactCount += 1;
+    this->index = (this->index + 1) % 8;
+    if (this->ContactCount < 8)
+	{
+        this->ContactCount += 1;
+	}
 	return 1;
 }

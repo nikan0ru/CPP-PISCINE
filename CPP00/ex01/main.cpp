@@ -34,7 +34,7 @@ int main(int argc, char const *argv[])
 		else if (!response.compare("EXIT") && response.length() == 4)
 			return 0;
 		else
-			std::cout << "Invalid Response" << std::endl;
+			std::cout << "Invalid Action!" << std::endl;
 	}
 
 	return 0;
