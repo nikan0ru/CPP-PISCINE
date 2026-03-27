@@ -4,6 +4,7 @@
 #include "Contact.hpp"
 
 class PhoneBook{
+	private:
 		Contact contacts[8];
 		int ContactCount;
 		int index;

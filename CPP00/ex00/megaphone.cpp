@@ -3,7 +3,7 @@
 int main(int argc, char *argv[])
 {
 	int	i;
-	int	j;
+	size_t	j;
 
 	if(argc == 1)
 	{
@@ -15,7 +15,7 @@ int main(int argc, char *argv[])
 	{
 		std::string str = argv[i];
 		j = 0;
-		while(argv[i][j])
+		while(j < str.size())
 		{
 			if(std::isalpha(argv[i][j]))
 				str[j] = std::toupper(argv[i][j]);

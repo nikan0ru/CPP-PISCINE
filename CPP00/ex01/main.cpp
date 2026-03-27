@@ -1,6 +1,6 @@
 #include "Phonebook.hpp"
 
-int main(int argc, char const *argv[])
+int main(int argc, char* argv[])
 {
 	PhoneBook Ph;
 	std::string response;

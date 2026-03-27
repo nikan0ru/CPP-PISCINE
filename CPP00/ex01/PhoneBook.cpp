@@ -6,7 +6,7 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 12:08:38 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/03/11 15:35:57 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/03/27 14:31:24 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,21 @@ PhoneBook::PhoneBook() : ContactCount(0), index(0)
 {
 
 }
+
+int strIsSpace(std::string str)
+{
+	size_t j;
+
+	j = 0;
+	while(j < str.size())
+	{
+		if(!std::isspace(str[j]))
+			return 0;
+		j++;
+	}
+	return 1;
+}
+
 std::string formatString(std::string name)
 {
 	if (name.length() > 10)
@@ -110,7 +125,7 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty())
+		if(response.empty() || strIsSpace(response))
 		{
 			std::cout << "Empty Value for First Name " << std::endl;
 			std::cout << "Enter The First Name :" << std::endl;
@@ -124,7 +139,7 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty())
+		if(response.empty() || strIsSpace(response))
 		{
 			std::cout << "Empty Value For Last Name" << std::endl;
 			std::cout << "Enter The Last Name :" << std::endl;
@@ -138,7 +153,7 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty())
+		if(response.empty() || strIsSpace(response))
 		{
 			std::cout << "Empty Value for Nickname" << std::endl;
 			std::cout << "Enter The Nickname :" << std::endl;
@@ -152,7 +167,7 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty())
+		if(response.empty() || strIsSpace(response))
 		{
 			std::cout << "Empty Value " << std::endl;
 			std::cout << "Enter The Phone Number :" << std::endl;
@@ -166,7 +181,7 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty())
+		if(response.empty() || strIsSpace(response))
 		{
 			std::cout << "Empty Value for Darkest Secret" << std::endl;
 			std::cout << "Enter The Darkest Secret :" << std::endl;
