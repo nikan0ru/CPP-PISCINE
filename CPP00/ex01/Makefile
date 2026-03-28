@@ -12,7 +12,7 @@ NAME=PhoneBook
 
 all: $(NAME)
 
-$(NAME):$(OBJ)
+$(NAME): $(OBJ)
 	$(CPP) $(CPPFLAGS)  -o $@ $^
 
 %.o: %.cpp Contact.hpp PhoneBook.hpp

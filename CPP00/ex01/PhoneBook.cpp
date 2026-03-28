@@ -6,19 +6,33 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 12:08:38 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/03/27 14:31:24 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/03/28 16:02:01 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Phonebook.hpp"
-#include <cstdlib>
+#include "PhoneBook.hpp"
 
 PhoneBook::PhoneBook() : ContactCount(0), index(0)
 {
 
 }
 
-int strIsSpace(std::string str)
+static int strIsPrint(std::string str)
+{
+	size_t j;
+
+	j = 0;
+	while(j < str.size())
+	{
+		if(!std::isprint(str[j]))
+			return 0;
+		j++;
+	}
+	return 1;
+}
+
+
+static int strIsSpace(std::string str)
 {
 	size_t j;
 
@@ -82,7 +96,7 @@ int indexCheck(std::string index)
 		i++;
 	}
 	int number = std::atoi(index.c_str());
-	if(number > 7 || number < 1)
+	if(number > 8 || number < 1)
 		return -1;
 	return number;
 }
@@ -125,9 +139,13 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty() || strIsSpace(response))
+		if(!strIsPrint(response) ||strIsSpace(response))
 		{
-			std::cout << "Empty Value for First Name " << std::endl;
+			response.clear();
+		}
+		if(response.empty())
+		{
+			std::cout << "Invalid Value for First Name " << std::endl;
 			std::cout << "Enter The First Name :" << std::endl;
 		}
 	}
@@ -139,9 +157,13 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty() || strIsSpace(response))
+		if(!strIsPrint(response) || strIsSpace(response))
 		{
-			std::cout << "Empty Value For Last Name" << std::endl;
+			response.clear();
+		}
+		if(response.empty())
+		{
+			std::cout << "Invalid Value For Last Name" << std::endl;
 			std::cout << "Enter The Last Name :" << std::endl;
 		}
 	}
@@ -153,9 +175,13 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty() || strIsSpace(response))
+		if(!strIsPrint(response) ||strIsSpace(response))
 		{
-			std::cout << "Empty Value for Nickname" << std::endl;
+			response.clear();
+		}
+		if(response.empty())
+		{
+			std::cout << "Invalid Value for Nickname" << std::endl;
 			std::cout << "Enter The Nickname :" << std::endl;
 		}
 	}
@@ -167,9 +193,13 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty() || strIsSpace(response))
+		if(!strIsPrint(response) ||strIsSpace(response))
 		{
-			std::cout << "Empty Value " << std::endl;
+			response.clear();
+		}
+		if(response.empty())
+		{
+			std::cout << "Invalid Value " << std::endl;
 			std::cout << "Enter The Phone Number :" << std::endl;
 		}
 	}
@@ -181,9 +211,13 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(response.empty() || strIsSpace(response))
+		if(!strIsPrint(response) || strIsSpace(response))
 		{
-			std::cout << "Empty Value for Darkest Secret" << std::endl;
+			response.clear();
+		}
+		if(response.empty())
+		{
+			std::cout << "Invalid Value for Darkest Secret" << std::endl;
 			std::cout << "Enter The Darkest Secret :" << std::endl;
 		}
 	}

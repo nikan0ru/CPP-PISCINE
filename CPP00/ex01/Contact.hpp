@@ -6,7 +6,7 @@
 
 class Contact {
 	private:
-		std::string darkestSecret;
+		std::string darkestSecret; 
 		std::string firstName;
 		std::string lastName;
 		std::string nickName;
