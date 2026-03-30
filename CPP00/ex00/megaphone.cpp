@@ -15,7 +15,7 @@ int main(int argc, char *argv[])
 	{
 		std::string str = argv[i];
 		j = 0;
-		while(j < str.size())
+		while(j < str.length())
 		{
 			if(std::isalpha(argv[i][j]))
 				str[j] = std::toupper(argv[i][j]);

@@ -1,21 +1,21 @@
 CPP=c++
 
-CPPFLAGS= -Wall -Wextra -Werror
+CPPFLAGS= -Wall -Wextra 
 
 RM= rm -rf
 
-SRC= main.cpp
+SRC= main.cpp HumanA.cpp HumanB.cpp Weapon.cpp
 
 OBJ= $(SRC:.cpp=.o)
 
-NAME= HI_THIS_IS_BRAIN
+NAME= violence
 
 all: $(NAME)
 
 $(NAME):$(OBJ)
 	$(CPP) $(CPPFLAGS)  -o $@ $^
 
-%.o: %.cpp
+%.o: %.cpp HumanA.hpp HumanB.hpp Weapon.hpp
 	$(CPP) $(CPPFLAGS) -c $< -o $@
 
 clean:

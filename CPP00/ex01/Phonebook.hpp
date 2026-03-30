@@ -2,6 +2,7 @@
 # define PERSON_CLASS_H
 
 #include "Contact.hpp"
+#include <cstdlib>
 
 class PhoneBook{
 	private:

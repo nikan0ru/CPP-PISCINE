@@ -6,7 +6,7 @@
 /*   By: yrhandou <yrhandou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 12:08:38 by yrhandou          #+#    #+#             */
-/*   Updated: 2026/03/28 16:02:40 by yrhandou         ###   ########.fr       */
+/*   Updated: 2026/03/28 16:53:47 by yrhandou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int strIsPrint(std::string str)
 	size_t j;
 
 	j = 0;
-	while(j < str.size())
+	while(j < str.length())
 	{
 		if(!std::isprint(str[j]))
 			return 0;
@@ -37,7 +37,7 @@ static int strIsSpace(std::string str)
 	size_t j;
 
 	j = 0;
-	while(j < str.size())
+	while(j < str.length())
 	{
 		if(!std::isspace(str[j]))
 			return 0;
@@ -175,7 +175,7 @@ int PhoneBook::handleAdd()
 		std::getline(std::cin, response);
 		if (std::cin.eof())
 			return -1;
-		if(!strIsPrint(response) ||strIsSpace(response))
+		if(!strIsPrint(response) || strIsSpace(response))
 		{
 			response.clear();
 		}
