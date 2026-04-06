@@ -1,13 +1,10 @@
 #include "Zombie.hpp"
 
-int main(int argc, char *argv[])
+int main()
 {
-	(void)argc;
-	(void)argv;
-	Zombie z1;
 	Zombie *z2;
+	Zombie z1;
 
-	int age(30.5);
 	z1.setName("Hamidd");
 	z1.announce();
 	randomChump("kora");

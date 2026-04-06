@@ -1,6 +1,6 @@
 CPP=c++
 
-CPPFLAGS= -Wall -Wextra
+CPPFLAGS= -Wall -Wextra -Werror
 
 RM= rm -rf
 
