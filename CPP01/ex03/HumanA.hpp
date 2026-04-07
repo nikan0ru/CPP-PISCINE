@@ -7,11 +7,10 @@ class HumanA
 {
 	private:
 		std::string name;
-		Weapon wpn;
+		Weapon& wpn;
 	public:
-		HumanA(std::string name, Weapon wpn);
+		HumanA(std::string name, Weapon& wpn);
 		void attack(void);
-		std::string getName(void);
 };
 
 

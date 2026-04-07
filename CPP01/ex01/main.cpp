@@ -1,16 +1,15 @@
 #include "Zombie.hpp"
 
-int main(int argc, char *argv[])
+int main()
 {
-	(void)argc;
-	(void)argv;
 	Zombie *z1;
 	int size;
 
 	size = 10;
 	z1 = zombieHorde(size,"Careem");
 
-	z1[size].announce();
+	z1[0].announce();
+	z1[1].announce();
 	delete[] z1;
 	return 0;
 }

@@ -2,7 +2,6 @@
 
 Zombie *newZombie(std::string name)
 {
-	Zombie* Zom = new Zombie	;
-	Zom->setName(name);
+	Zombie* Zom = new Zombie(name);
 	return Zom;
 }

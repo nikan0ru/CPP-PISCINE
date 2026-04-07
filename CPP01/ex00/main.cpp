@@ -2,15 +2,17 @@
 
 int main()
 {
-	Zombie *z2;
 	Zombie z1;
+	Zombie z2("Beta");
+	Zombie *z3;
 
-	z1.setName("Hamidd");
+	z1.setName("alpha");
 	z1.announce();
-	randomChump("kora");
-	z2 = newZombie("zosfi");
-	z2->announce();
-	delete z2;
+	z2.announce();
+	randomChump("Gamma");
+	z3 = newZombie("Omega");
+	z3->announce();
+	delete z3;
 	return 0;
 }
 
