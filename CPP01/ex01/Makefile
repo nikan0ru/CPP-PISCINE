@@ -8,7 +8,7 @@ SRC= main.cpp Zombie.cpp zombieHorde.cpp
 
 OBJ= $(SRC:.cpp=.o)
 
-NAME= Moar_brainz!
+NAME= Moar_brainz
 
 all: $(NAME)
 

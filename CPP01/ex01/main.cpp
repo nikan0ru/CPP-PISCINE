@@ -7,10 +7,12 @@ int main()
 
 	size = 10;
 	z1 = zombieHorde(size,"Careem");
-
-	z1[0].announce();
-	z1[1].announce();
+	int i=0;
+	while(i < size)
+	{
+		z1[i].announce();
+		i++;
+	}
 	delete[] z1;
 	return 0;
 }
-
