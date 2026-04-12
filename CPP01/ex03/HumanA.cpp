@@ -1,6 +1,6 @@
 #include "HumanA.hpp"
 
-HumanA::HumanA(std::string name, Weapon wpn):name(name), wpn(wpn)
+HumanA::HumanA(std::string name, Weapon& wpn):name(name), wpn(wpn)
 {
 
 }

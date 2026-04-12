@@ -4,6 +4,10 @@ Zombie::Zombie(void)
 {
 
 }
+Zombie::Zombie(std::string name): name(name)
+{
+
+}
 
 Zombie::~Zombie()
 {
