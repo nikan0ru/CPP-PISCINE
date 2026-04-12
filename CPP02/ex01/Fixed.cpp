@@ -1,0 +1,64 @@
+#include "Fixed.hpp"
+#include <iostream>
+
+
+Fixed::Fixed():FixedValue(0)
+{
+	std::cout << "Default constructor called" << std::endl;
+}
+
+Fixed::Fixed(const Fixed &obj)
+{
+	std::cout << "Copy constructor called" << std::endl;
+	this->FixedValue =  obj.getRawBits();
+}
+
+Fixed::Fixed(const int integer)
+{
+	std::cout << "Int constructor called" << std::endl;
+	this->FixedValue = integer  << FractionalBits;
+}
+Fixed::Fixed(const float floater)
+{
+	std::cout << "Float constructor called" << std::endl;
+	this->FixedValue = roundf(floater * (1 << FractionalBits) );
+}
+
+Fixed &Fixed::operator=(Fixed const & obj)
+{
+	std::cout << "Copy assignment operator called" << std::endl;
+	this->FixedValue = obj.getRawBits();
+	return *this;
+}
+
+Fixed::~Fixed()
+{
+	std::cout << "Destructor called" << std::endl;
+}
+int Fixed::getRawBits( void ) const
+{
+	return this->FixedValue;
+}
+
+void Fixed::setRawBits( int const raw )
+{
+	this->FixedValue = raw;
+}
+
+float Fixed::toFloat( void ) const{
+	float f;
+
+	f = float(this->FixedValue) / (1 << FractionalBits);
+	return (f);
+}
+int Fixed::toInt( void ) const{
+	int i;
+
+	i = this->FixedValue >> FractionalBits;
+	return i;
+}
+std::ostream &operator<<(std::ostream & output, Fixed const & obj)
+{
+	output << obj.toFloat();
+	return output;
+}
