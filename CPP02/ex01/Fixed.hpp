@@ -13,7 +13,7 @@ class Fixed {
 		Fixed();
 		Fixed(const Fixed &obj);
 		~Fixed();
-		Fixed & operator=(Fixed const & obj);
+		Fixed & operator=(const Fixed & obj);
 		// return to this later
 		int getRawBits( void ) const;
 		void setRawBits( int const raw );
@@ -23,7 +23,7 @@ class Fixed {
 		int toInt( void ) const;
 
 };
-std::ostream &operator<<(std::ostream & output,Fixed const & obj);
+std::ostream &operator<<(std::ostream & output, const Fixed & obj);
 
 
 #endif

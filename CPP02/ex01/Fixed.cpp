@@ -7,10 +7,17 @@ Fixed::Fixed():FixedValue(0)
 	std::cout << "Default constructor called" << std::endl;
 }
 
+Fixed &Fixed::operator=(const Fixed & obj)
+{
+	std::cout << "Copy assignment operator called" << std::endl;
+	this->FixedValue = obj.getRawBits();
+	return *this;
+}
+
 Fixed::Fixed(const Fixed &obj)
 {
 	std::cout << "Copy constructor called" << std::endl;
-	this->FixedValue =  obj.getRawBits();
+	*this = obj;
 }
 
 Fixed::Fixed(const int integer)
@@ -24,12 +31,6 @@ Fixed::Fixed(const float floater)
 	this->FixedValue = roundf(floater * (1 << FractionalBits) );
 }
 
-Fixed &Fixed::operator=(Fixed const & obj)
-{
-	std::cout << "Copy assignment operator called" << std::endl;
-	this->FixedValue = obj.getRawBits();
-	return *this;
-}
 
 Fixed::~Fixed()
 {
