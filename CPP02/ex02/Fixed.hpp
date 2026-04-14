@@ -15,10 +15,16 @@ class Fixed {
 		~Fixed();
 		Fixed & operator=(const Fixed & obj);
 		// return to this later
-		bool operator>(const Fixed & obj);
-		bool operator<(const Fixed & obj);
-		bool operator<=(const Fixed & obj);
-		bool operator>=(const Fixed & obj);
+		bool operator==(const Fixed & obj) const ;
+		bool operator!=(const Fixed & obj) const;
+		bool operator>(const Fixed & obj) const ;
+		bool operator<(const Fixed & obj) const;
+		bool operator<=(const Fixed & obj) const;
+		bool operator>=(const Fixed & obj) const;
+		Fixed operator*(const Fixed & obj) const;
+		Fixed operator+(const Fixed & obj) const;
+		Fixed operator-(const Fixed & obj) const;
+		Fixed operator/(const Fixed & obj) const;
 		int getRawBits( void ) const;
 		void setRawBits( int const raw );
 		Fixed(const int integer);

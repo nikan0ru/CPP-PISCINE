@@ -63,3 +63,54 @@ std::ostream &operator<<(std::ostream & output, Fixed const & obj)
 	output << obj.toFloat();
 	return output;
 }
+bool Fixed::operator==(Fixed const & obj) const
+{
+	return this->FixedValue == obj.FixedValue;
+}
+
+bool Fixed::operator!=(Fixed const & obj) const
+{
+	return this->FixedValue != obj.FixedValue;
+}
+
+bool Fixed::operator>(const Fixed & obj) const
+{
+	return this->FixedValue > obj.FixedValue;
+}
+bool Fixed::operator<(const Fixed & obj) const
+{
+	return this->FixedValue < obj.FixedValue;
+}
+bool Fixed::operator<=(const Fixed & obj) const
+{
+	return this->FixedValue <= obj.FixedValue;
+}
+bool Fixed::operator>=(const Fixed & obj) const
+{
+	return this->FixedValue >= obj.FixedValue;
+}
+Fixed Fixed::operator+(const Fixed & obj) const
+{
+	Fixed val;
+	val.setRawBits(this->FixedValue + obj.FixedValue);
+	return val;
+}
+Fixed Fixed::operator-(const Fixed & obj) const
+{
+	Fixed newVal;
+	newVal.setRawBits(this->FixedValue - obj.FixedValue);
+	return newVal;
+}
+Fixed Fixed::operator*(const Fixed & obj) const
+{
+	Fixed newVal;
+	newVal.setRawBits(this->FixedValue - obj.FixedValue);
+	return newVal;
+}
+Fixed Fixed::operator/(const Fixed & obj) const
+{
+	Fixed newVal;
+	newVal.setRawBits(this->FixedValue / obj.FixedValue);
+	return newVal;
+
+}
