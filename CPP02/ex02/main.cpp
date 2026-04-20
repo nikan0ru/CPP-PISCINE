@@ -3,17 +3,16 @@
 
 int main(void)
 {
-	Fixed a(18.42f);
-	Fixed b(55.15f);
-	Fixed c(a * b);
-	Fixed d(a / b);
-
-	std::cout << a.getRawBits() << " " << b.getRawBits() << "\n";
-
-	std::cout << "a * b = " << c.getRawBits() << "\n";
-	std::cout << "a * b = " << c << "\n";
-	std::cout << "a / b = " << d.getRawBits() << "\n";
-	std::cout << "a / b = " << d << "\n";
-
+	Fixed a;
+	Fixed const b(Fixed(5.05f) * Fixed(2));
+	
+	std::cout << a << std::endl;
+	std::cout << ++a << std::endl;
+	std::cout << a << std::endl;
+	std::cout << a++ << std::endl;
+	std::cout << a << std::endl;
+	std::cout << b << std::endl;
+	std::cout << Fixed::max(a, b) << std::endl;
+	return 0;
 	return 0;
 }

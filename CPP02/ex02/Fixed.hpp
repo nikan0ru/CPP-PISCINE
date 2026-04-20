@@ -13,8 +13,7 @@ class Fixed {
 		Fixed();
 		Fixed(const Fixed &obj);
 		~Fixed();
-		Fixed & operator=(const Fixed & obj);
-		// return to this later
+		Fixed &operator=(const Fixed & obj);
 		bool operator==(const Fixed & obj) const ;
 		bool operator!=(const Fixed & obj) const;
 		bool operator>(const Fixed & obj) const ;
