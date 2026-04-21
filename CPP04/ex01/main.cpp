@@ -1,25 +1,33 @@
 #include "Animal.hpp"
+#include "Dog.hpp"
+#include "Cat.hpp"
+#include "WrongAnimal.hpp"
+#include "WrongCat.hpp"
+
+void g()
+{
+	system("leaks fire");
+}
 
 int main()
 {
-	const Animal *meta = new Animal();
-	const Animal *j = new Dog();
-	const Animal *i = new Cat();
+	atexit(g);
+	Animal* Animals[6];
 
-	std::cout << j->getType() << " " << std::endl;
-	std::cout << i->getType() << " " << std::endl;
-	i->makeSound(); // will output the cat sound!
-	j->makeSound();
+	for (size_t i = 0; i < 3; i++)
+	{
+		Animals[i] = new Cat();
+	}
 
-	const WrongAnimal *wrong = new WrongAnimal();
-	const WrongAnimal *p = new WrongCat();
-	wrong->makeSound();
-	p->makeSound();
+	for (size_t i = 3; i < 6; i++)
+	{
+		Animals[i] = new Dog();
+	}
 
-	delete meta;
-	delete i;
-	delete j;
-	delete p;
-	delete wrong;
+	for (size_t i = 0; i < 6; i++)
+	{
+		delete Animals[i];
+	}
+
 	return 0;
 }

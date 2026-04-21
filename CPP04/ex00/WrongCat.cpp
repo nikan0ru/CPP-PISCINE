@@ -1,4 +1,4 @@
-#include "Animal.hpp"
+#include "WrongCat.hpp"
 
 
 WrongCat::WrongCat()
@@ -21,7 +21,7 @@ WrongCat& WrongCat::operator=(const WrongCat &c)
 
 void WrongCat::makeSound(void) const
 {
-	std::cout << "meeeaaaoooow" << std::endl;
+	std::cout << "Awoooooo" << std::endl;
 }
 
 WrongCat::~WrongCat()

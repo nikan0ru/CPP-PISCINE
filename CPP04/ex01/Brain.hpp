@@ -1,17 +1,18 @@
-#ifndef ANIMAL_HPP
-#define ANIMAL_HPP
+#ifndef BRAIN_HPP
+#define BRAIN_HPP
 
 #include <iostream>
 
 class Brain
 {
-	private:
-		std::string ideas[100];
-	public:
-		Brain();
-		Brain(const Brain &ani);
-		Brain &operator=(const Brain &ani);
-		~Brain();
+private:
+	std::string ideas[100];
+public:
+	Brain();
+	~Brain();
+	Brain(const Brain& brn);
+	Brain& operator=(const Brain& brn);
 };
+
 
 #endif

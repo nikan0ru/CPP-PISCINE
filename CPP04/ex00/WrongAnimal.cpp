@@ -1,4 +1,4 @@
-#include "Animal.hpp"
+#include "WrongAnimal.hpp"
 
 WrongAnimal::WrongAnimal(): type("Car")
 {
