@@ -26,7 +26,7 @@ ScavTrap &ScavTrap::operator=(const ScavTrap &other)
 	return *this;
 }
 
-ScavTrap::ScavTrap(const ScavTrap & other)
+ScavTrap::ScavTrap(const ScavTrap & other): ClapTrap()
 {
 	std::cout << "ScavTrap Copy Constructor Called" << std::endl;
 	*this = other;

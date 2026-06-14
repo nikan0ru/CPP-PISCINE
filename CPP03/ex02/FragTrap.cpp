@@ -26,7 +26,7 @@ FragTrap &FragTrap::operator=(const FragTrap &other)
 	return *this;
 }
 
-FragTrap::FragTrap(const FragTrap & other)
+FragTrap::FragTrap(const FragTrap & other): ClapTrap()
 {
 	std::cout << "FragTrap Copy Constructor Called" << std::endl;
 	*this = other;

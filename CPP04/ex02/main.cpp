@@ -13,7 +13,7 @@ int main()
 {
 	atexit(g);
 	Animal* Animals[6];
-
+	new Animal();
 	for (size_t i = 0; i < 3; i++)
 	{
 		Animals[i] = new Cat();

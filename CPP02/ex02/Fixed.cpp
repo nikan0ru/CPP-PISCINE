@@ -108,7 +108,7 @@ Fixed Fixed::operator*(const Fixed & obj) const
 }
 Fixed Fixed::operator/(const Fixed & obj) const
 {
-	Fixed newVal;					
+	Fixed newVal;
 	newVal.setRawBits((this->FixedValue << FractionalBits )/ obj.FixedValue);
 	return newVal;
 }
