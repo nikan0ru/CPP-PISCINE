@@ -4,18 +4,18 @@ CPPFLAGS= -Wall -Wextra -Werror
 
 RM= rm -rf
 
-SRC= main.cpp Bureaucrat.cpp
+SRC= main.cpp Bureaucrat.cpp Form.cpp
 
 OBJ= $(SRC:.cpp=.o)
 
-NAME= bureau
+NAME= Forms
 
 all: $(NAME)
 
 $(NAME):$(OBJ)
 	$(CPP) $(CPPFLAGS)  -o $@ $^
 
-%.o: %.cpp Bureaucrat.hpp
+%.o: %.cpp Bureaucrat.hpp Form.hpp
 	$(CPP) $(CPPFLAGS) -c $< -o $@
 
 clean:

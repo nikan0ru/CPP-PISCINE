@@ -1,23 +1,21 @@
-#include <iostream>
-#include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int main()
 {
 	Bureaucrat Jerry("Jerry",3);
 	Bureaucrat Jimmy("Jimmy",147);
+	Form CantinaForm("Feedback",10,5);
+
 	try
 	{
-		Jerry.increment();
-		Jimmy.decrement();
-		Jimmy.decrement();
-		Jimmy.decrement();
-		Jimmy.decrement();
+
+	CantinaForm.beSigned(Jimmy);
+	std::cout << CantinaForm;
 	}
 	catch(std::exception &e)
 	{
 		std::cout << e.what() << std::endl;
 	}
-		std::cout << Jimmy.getGrade();
 
 	return 0;
 }

@@ -52,6 +52,12 @@ void Bureaucrat::decrement()
 	this->grade++;
 }
 
+void Bureaucrat::signForm(Form & form)
+{
+	form.beSigned(*this);
+	if(form.getIsSigned())
+		std::cout << this->getName() << " couldn't sign" << form.getName() << "missing reason" << std::endl;
+}
 
 Bureaucrat::~Bureaucrat()
 {
