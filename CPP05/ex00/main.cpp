@@ -3,18 +3,21 @@
 
 int main()
 {
-		Bureaucrat Jerry("Jerry",100);
+	Bureaucrat Jerry("Jerry",3);
+	Bureaucrat Jimmy("Jimmy",147);
 	try
 	{
-		Bureaucrat Jimmy("Jimmy",151);
-
+		Jerry.increment();
+		Jimmy.decrement();
+		Jimmy.decrement();
+		Jimmy.decrement();
+		Jimmy.decrement();
 	}
-	catch(const char* e)
+	catch(std::exception &e)
 	{
-		std::cerr << e << '\n';
+		std::cout << e.what() << std::endl;
 	}
-		std::cout << Jerry;
-    throw 1;
+		std::cout << Jimmy.getGrade();
 
 	return 0;
 }

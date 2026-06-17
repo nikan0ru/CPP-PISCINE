@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <exception>
 
 class Bureaucrat
 {
@@ -17,6 +18,24 @@ public:
 	~Bureaucrat();
 	const std::string &getName()const ;
 	const short & getGrade() const;
+	void increment();
+	void decrement();
+	class GradeTooHighException: public std::exception
+	{
+		public:
+		const char *what() const throw()
+		{
+			return "Bureaucrat grade is too high";
+		}
+	};
+	class GradeTooLowException: public std::exception
+	{
+		public:
+		const char *what() const throw()
+		{
+			return "Bureaucrat grade is too low";
+		}
+	};
 };
 
 std::ostream & operator<<(std::ostream &COUT, const Bureaucrat & bur);

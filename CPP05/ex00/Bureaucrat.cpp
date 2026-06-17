@@ -2,7 +2,6 @@
 
 Bureaucrat::Bureaucrat(): name("Bureaucrat"), grade(100)
 {
-
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat& bur) : name(bur.name)
@@ -19,9 +18,9 @@ Bureaucrat & Bureaucrat::operator=(const Bureaucrat& bur)
 Bureaucrat::Bureaucrat(std::string n, short grade): name(n)
 {
 	if(grade > 150)
-		throw "tooHigh";
+		throw Bureaucrat::GradeTooLowException();
 	if(grade < 1)
-		throw "toolow";
+		throw Bureaucrat::GradeTooHighException();
 	this->grade = grade;
 }
 
@@ -34,6 +33,25 @@ const short & Bureaucrat::getGrade() const
 {
 	return this->grade;
 }
+
+void Bureaucrat::increment()
+{
+	if(this->grade - 1 < 1)
+	{
+		throw Bureaucrat::GradeTooHighException();
+	}
+	this->grade--;
+}
+
+void Bureaucrat::decrement()
+{
+	if(this->grade + 1 > 150)
+	{
+		throw Bureaucrat::GradeTooHighException();
+	}
+	this->grade++;
+}
+
 
 Bureaucrat::~Bureaucrat()
 {
