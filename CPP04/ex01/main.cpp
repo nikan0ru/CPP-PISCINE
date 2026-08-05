@@ -4,14 +4,9 @@
 #include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
 
-void g()
-{
-	system("leaks fire");
-}
 
 int main()
 {
-	atexit(g);
 	Animal* Animals[6];
 
 	for (size_t i = 0; i < 3; i++)

@@ -1,23 +1,18 @@
 #include "Form.hpp"
 
-int main()
+int main(void)
 {
-	Bureaucrat Jerry("Jerry",3);
-	Bureaucrat Jimmy("Jimmy",147);
-	Form CantinaForm("Feedback",10,5);
-
 	try
 	{
+		Form c28;
+		Bureaucrat po;
 
-	CantinaForm.beSigned(Jimmy);
-	std::cout << CantinaForm;
 	}
-	catch(std::exception &e)
+	catch(const std::exception& e)
 	{
-		std::cout << e.what() << std::endl;
+		std::cout << e.what() << '\n';
 	}
 
 	return 0;
 }
-
 

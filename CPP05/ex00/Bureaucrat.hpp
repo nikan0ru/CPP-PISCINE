@@ -12,32 +12,25 @@ private:
 	short grade;
 public:
 	Bureaucrat();
-	Bureaucrat(const Bureaucrat& bur);
-	Bureaucrat(std::string n, short grade);
-	Bureaucrat & operator=(const Bureaucrat& bur);
-	~Bureaucrat();
-	const std::string &getName()const ;
-	const short & getGrade() const;
+	Bureaucrat(const Bureaucrat & bur);
+	Bureaucrat &operator=(const Bureaucrat & bur);
+	const std::string & getName() const;
+	const short &getGrade() const;
 	void increment();
 	void decrement();
-	class GradeTooHighException: public std::exception
+	~Bureaucrat();
+	class GradeTooHighException : public std::exception
 	{
 		public:
-		const char *what() const throw()
-		{
-			return "Bureaucrat grade is too high";
-		}
+		virtual const char * what() const throw();
 	};
-	class GradeTooLowException: public std::exception
+	class GradeTooLowException : public std::exception
 	{
 		public:
-		const char *what() const throw()
-		{
-			return "Bureaucrat grade is too low";
-		}
+		virtual const char * what() const throw();
 	};
 };
 
-std::ostream & operator<<(std::ostream &COUT, const Bureaucrat & bur);
+std::ostream& operator<<(std::ostream& COUT, const Bureaucrat &bur);
 
 #endif

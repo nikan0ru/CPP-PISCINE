@@ -1,65 +1,70 @@
 #include "Form.hpp"
 
-Form::Form(): name("Presidental Form"), isSigned(false), signGrade(15), execGrade(12)
+
+Form::Form(): name("Form 28C"), isSigned(false), requiredSignGrade(100), requiredExecGrade(90)
 {
 
 }
 
-Form::Form(const Form & form): name(form.name), isSigned(form.isSigned), signGrade(form.signGrade), execGrade(form.execGrade)
+Form::Form(const Form & Fm): name(Fm.getName()), isSigned(Fm.formIsSigned()), requiredSignGrade(Fm.getSignGrade()), requiredExecGrade(Fm.getExecGrade())
 {
 
 }
 
-Form::Form(std::string name, short signgrade, short execgrade): name(name), isSigned(false), signGrade(signgrade), execGrade(execgrade)
+Form & Form::operator=(const Form & Fm)
 {
-
-}
-
-Form & Form::operator=(const Form & form)
-{
-	this->isSigned = form.isSigned;
+	this->isSigned = Fm.formIsSigned();
 	return *this;
 }
 
-const std::string Form::getName() const
+const std::string & Form::getName() const
 {
 	return this->name;
 }
 
-bool Form::getIsSigned() const
+const short & Form::getSignGrade() const
+{
+	return this->requiredSignGrade;
+}
+
+const short & Form::getExecGrade() const
+{
+	return this->requiredExecGrade;
+}
+
+bool Form::formIsSigned() const
 {
 	return this->isSigned;
 }
 
-const short& Form::getExecGrade() const
+void Form::beSigned(const Bureaucrat & bur)
 {
-	return this->execGrade;
-}
-
-const short& Form::getSignGrade() const
-{
-	return this->signGrade;
-}
-
-void Form::beSigned(const Bureaucrat & bureau)
-{
-	if(bureau.getGrade() <= this->getSignGrade())
-		this->isSigned = true;
-	else
+	if(bur.getGrade() > this->getSignGrade())
 		throw Form::GradeTooLowException();
+	this->isSigned = true;
 }
-
 
 Form::~Form()
 {
 
 }
 
-std::ostream &operator<<(std::ostream &COUT, const Form & form)
+std::ostream& operator<<(std::ostream& COUT, const Form &Fm)
 {
-	COUT << "Name : " << form.getName() << std::endl;
-	COUT << "isSigned : " << std::boolalpha <<  form.getIsSigned() << std::endl;
-	COUT << "Signing Grade : " << form.getSignGrade() << std::endl;
-	COUT << "Execution Grade : " <<  form.getExecGrade() << std::endl;
+	COUT << "Form Name :" << Fm.getName()
+		 << "Is Signed? :" <<  std::boolalpha << Fm.formIsSigned()
+		 << "Required Signing Grade :" << Fm.getSignGrade()
+		 << "Required Execution Grade :" << Fm.getExecGrade()
+		 << std::endl;
 	return COUT;
+}
+
+const char * Form::GradeTooHighException::what() const throw()
+{
+	return "Form Grade is too high";
+}
+
+const char * Form::GradeTooLowException::what() const throw()
+{
+	return "Form Grade is too low";
 }

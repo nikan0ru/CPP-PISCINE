@@ -1,37 +1,30 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
-Bureaucrat::Bureaucrat(): name("Bureaucrat"), grade(100)
+Bureaucrat::Bureaucrat(): name("bob"), grade(100)
 {
+
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& bur) : name(bur.name)
+Bureaucrat::Bureaucrat(const Bureaucrat & bur): name(bur.getName()), grade(bur.getGrade())
 {
-	this->grade = bur.getGrade();
+
 }
 
-Bureaucrat & Bureaucrat::operator=(const Bureaucrat& bur)
-{
-	this->grade = bur.getGrade();
-	return *this;
-}
-
-Bureaucrat::Bureaucrat(std::string n, short grade): name(n)
-{
-	if(grade > 150)
-		throw Bureaucrat::GradeTooLowException();
-	if(grade < 1)
-		throw Bureaucrat::GradeTooHighException();
-	this->grade = grade;
-}
-
-const std::string &Bureaucrat::getName() const
+const std::string & Bureaucrat::getName() const
 {
 	return this->name;
 }
 
-const short & Bureaucrat::getGrade() const
+const short &Bureaucrat::getGrade() const
 {
 	return this->grade;
+}
+
+Bureaucrat &Bureaucrat::operator=(const Bureaucrat &bur)
+{
+	this->grade = bur.getGrade();
+	return *this;
 }
 
 void Bureaucrat::increment()
@@ -47,25 +40,42 @@ void Bureaucrat::decrement()
 {
 	if(this->grade + 1 > 150)
 	{
-		throw Bureaucrat::GradeTooHighException();
+		throw Bureaucrat::GradeTooLowException();
 	}
 	this->grade++;
 }
 
-void Bureaucrat::signForm(Form & form)
+void Bureaucrat::signForm(Form & Fm)
 {
-	form.beSigned(*this);
-	if(form.getIsSigned())
-		std::cout << this->getName() << " couldn't sign" << form.getName() << "missing reason" << std::endl;
+	try
+	{
+		Fm.beSigned(*this);
+		std::cout << this->getName() << " signed " << Fm.getName() << std::endl;
+	}
+	catch(const std::exception& e)
+	{
+		std::cout << this->getName() << "couldn't sign " << Fm.getName() << " because " << e.what() << '.' << std::endl;
+	}
+
+}
+
+const char * Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return "Bureaucrat Grade is too high";
+}
+
+const char * Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return "Bureaucrat Grade is too low";
+}
+
+std::ostream& operator<<(std::ostream& COUT, const Bureaucrat &bur)
+{
+	COUT << bur.getName() << ", bureaucrat grade " << bur.getGrade() << '.' << std::endl;
+	return COUT;
 }
 
 Bureaucrat::~Bureaucrat()
 {
 
-}
-
-std::ostream & operator<<(std::ostream &COUT, const Bureaucrat & bur)
-{
-	COUT << bur.getName() << ", bureaucrat grade "<< bur.getGrade() << "." << std::endl;
-	return COUT;
 }

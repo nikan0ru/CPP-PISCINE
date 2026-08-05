@@ -1,25 +1,24 @@
-#include <iostream>
 #include "Bureaucrat.hpp"
 
-int main()
+int main(void)
 {
-	Bureaucrat Jerry("Jerry",3);
-	Bureaucrat Jimmy("Jimmy",147);
+	Bureaucrat bob;
+	Bureaucrat jake(bob);
 	try
 	{
-		Jerry.increment();
-		Jimmy.decrement();
-		Jimmy.decrement();
-		Jimmy.decrement();
-		Jimmy.decrement();
+		std::cout << jake << std::endl;
+		for (size_t i = 0; i < 100; i++)
+		{
+			jake.increment();
+		}
+
 	}
-	catch(std::exception &e)
+	catch(const std::exception& e)
 	{
-		std::cout << e.what() << std::endl;
+		std::cerr << e.what() << '\n';
 	}
-		std::cout << Jimmy.getGrade();
+	std::cout << jake << std::endl;
 
 	return 0;
 }
-
 

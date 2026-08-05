@@ -8,7 +8,7 @@ void Harl::complain(std::string level)
 							 &Harl::info,
 							 &Harl::warning,
 							 &Harl::error};
-	int i =0;
+	int i = 0;
 	while(i < 4)
 	{
 		if(level == levels[i])

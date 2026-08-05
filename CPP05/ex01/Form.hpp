@@ -1,8 +1,6 @@
 #ifndef FORM_HPP
 #define FORM_HPP
 
-#include <iostream>
-#include <string>
 #include "Bureaucrat.hpp"
 
 class Form
@@ -10,37 +8,30 @@ class Form
 private:
 	const std::string name;
 	bool isSigned;
-	const short signGrade;
-	const short execGrade;
+	const short requiredSignGrade;
+	const short requiredExecGrade;
 public:
 	Form();
-	Form(const Form& form);
-	Form(std::string name, short signgrade, short execgrade);
-	Form & operator=(const Form& form);
+	Form(const Form & Fm);
+	Form &operator=(const Form &Fm);
+	const std::string &getName() const;
+	bool formIsSigned() const;
+	const short & getSignGrade() const;
+	const short & getExecGrade() const;
+	void beSigned(const Bureaucrat & bur);
 	~Form();
-	const std::string getName() const;
-	const short &getSignGrade() const;
-	const short &getExecGrade() const;
-	void beSigned(const Bureaucrat & bureau);
-	bool getIsSigned() const;
-	class GradeTooHighException: public std::exception
+	class GradeTooHighException : public std::exception
 	{
 		public:
-		const char *what() const throw()
-		{
-			return "grade is too high";
-		}
+		virtual const char * what() const throw();
 	};
-	class GradeTooLowException: public std::exception
+	class GradeTooLowException : public std::exception
 	{
 		public:
-		const char *what() const throw()
-		{
-			return "grade is too low";
-		}
+		virtual const char * what() const throw();
 	};
 };
 
-std::ostream &operator<<(std::ostream &COUT, const Form & form);
+
 
 #endif
