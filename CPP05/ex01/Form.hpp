@@ -12,6 +12,7 @@ private:
 	const short requiredExecGrade;
 public:
 	Form();
+	Form(const std::string &name, const short &signGrade, const short &execGrade);
 	Form(const Form & Fm);
 	Form &operator=(const Form &Fm);
 	const std::string &getName() const;
@@ -31,6 +32,8 @@ public:
 		virtual const char * what() const throw();
 	};
 };
+
+std::ostream& operator<<(std::ostream& COUT, const Form &Fm);
 
 
 

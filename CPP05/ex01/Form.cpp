@@ -1,10 +1,18 @@
 #include "Form.hpp"
 
 
-Form::Form(): name("Form 28C"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
+Form::Form(): name("C28"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
 {
 
 }
+
+
+// ADD FUNCTION TO SHECK GRADES BEFORE Assignement
+Form::Form(const std::string &name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(signGrade), requiredExecGrade(execGrade)
+{
+
+}
+
 
 Form::Form(const Form & Fm): name(Fm.getName()), isSigned(Fm.formIsSigned()), requiredSignGrade(Fm.getSignGrade()), requiredExecGrade(Fm.getExecGrade())
 {
@@ -51,9 +59,9 @@ Form::~Form()
 
 std::ostream& operator<<(std::ostream& COUT, const Form &Fm)
 {
-	COUT << "Form Name :" << Fm.getName()
-		 << "Is Signed? :" <<  std::boolalpha << Fm.formIsSigned()
-		 << "Required Signing Grade :" << Fm.getSignGrade()
+	COUT << "Form Name :" << Fm.getName() << '\n'
+		 << "Is Signed? :" <<  std::boolalpha << Fm.formIsSigned() << '\n'
+		 << "Required Signing Grade :" << Fm.getSignGrade() << '\n'
 		 << "Required Execution Grade :" << Fm.getExecGrade()
 		 << std::endl;
 	return COUT;

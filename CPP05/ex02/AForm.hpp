@@ -3,7 +3,7 @@
 
 #include "Bureaucrat.hpp"
 
-class Form
+class AForm
 {
 private:
 	const std::string name;
@@ -11,15 +11,17 @@ private:
 	const short requiredSignGrade;
 	const short requiredExecGrade;
 public:
-	Form();
-	Form(const Form & Fm);
-	Form &operator=(const Form &Fm);
+	AForm();
+	AForm(const AForm & Fm);
+	AForm(const std::string name, const short &signGrade, const short &execGrade);
+	AForm &operator=(const AForm &Fm);
 	const std::string &getName() const;
-	bool formIsSigned() const;
+	bool AFormIsSigned() const;
 	const short & getSignGrade() const;
 	const short & getExecGrade() const;
 	void beSigned(const Bureaucrat & bur);
-	~Form();
+	virtual void execute(Bureaucrat const & executor) = 0;
+	~AForm();
 	class GradeTooHighException : public std::exception
 	{
 		public:
@@ -32,6 +34,7 @@ public:
 	};
 };
 
+std::ostream& operator<<(std::ostream& COUT, const AForm &Fm);
 
 
 #endif

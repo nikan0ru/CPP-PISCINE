@@ -1,5 +1,5 @@
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 
 Bureaucrat::Bureaucrat(): name("bob"), grade(100)
 {
@@ -45,7 +45,7 @@ void Bureaucrat::decrement()
 	this->grade++;
 }
 
-void Bureaucrat::signForm(Form & Fm)
+void Bureaucrat::signForm(AForm & Fm)
 {
 	try
 	{

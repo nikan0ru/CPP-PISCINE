@@ -8,7 +8,7 @@ SRC= main.cpp Bureaucrat.cpp
 
 OBJ= $(SRC:.cpp=.o)
 
-NAME= bureaucrat
+NAME= Bureaucrat
 
 all: $(NAME)
 

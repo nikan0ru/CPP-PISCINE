@@ -5,7 +5,7 @@
 #include <string>
 #include <exception>
 
-class Form;
+class AForm;
 
 class Bureaucrat
 {
@@ -20,7 +20,7 @@ public:
 	const short &getGrade() const;
 	void increment();
 	void decrement();
-	void signForm(Form & Fm);
+	void signForm(AForm & Fm);
 	~Bureaucrat();
 	class GradeTooHighException : public std::exception
 	{
