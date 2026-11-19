@@ -14,7 +14,7 @@ public:
 	Bureaucrat();
 	Bureaucrat(const Bureaucrat & bur);
 	Bureaucrat &operator=(const Bureaucrat & bur);
-	const std::string & getName() const;
+	const std::string &getName() const;
 	const short &getGrade() const;
 	void increment();
 	void decrement();

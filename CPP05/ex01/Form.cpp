@@ -1,7 +1,7 @@
 #include "Form.hpp"
 
 
-Form::Form(): name("Form 28C"), isSigned(false), requiredSignGrade(100), requiredExecGrade(90)
+Form::Form(): name("Form 28C"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
 {
 
 }

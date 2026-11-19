@@ -1,0 +1,37 @@
+#ifndef FORM_HPP
+#define FORM_HPP
+
+#include "Bureaucrat.hpp"
+
+class Form
+{
+private:
+	const std::string name;
+	bool isSigned;
+	const short requiredSignGrade;
+	const short requiredExecGrade;
+public:
+	Form();
+	Form(const Form & Fm);
+	Form &operator=(const Form &Fm);
+	const std::string &getName() const;
+	bool formIsSigned() const;
+	const short & getSignGrade() const;
+	const short & getExecGrade() const;
+	void beSigned(const Bureaucrat & bur);
+	~Form();
+	class GradeTooHighException : public std::exception
+	{
+		public:
+		virtual const char * what() const throw();
+	};
+	class GradeTooLowException : public std::exception
+	{
+		public:
+		virtual const char * what() const throw();
+	};
+};
+
+
+
+#endif

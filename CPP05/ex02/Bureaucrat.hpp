@@ -1,0 +1,39 @@
+#ifndef BUREAUCRAT_HPP
+#define BUREAUCRAT_HPP
+
+#include <iostream>
+#include <string>
+#include <exception>
+
+class Form;
+
+class Bureaucrat
+{
+private:
+	const std::string name;
+	short grade;
+public:
+	Bureaucrat();
+	Bureaucrat(const Bureaucrat & bur);
+	Bureaucrat &operator=(const Bureaucrat & bur);
+	const std::string & getName() const;
+	const short &getGrade() const;
+	void increment();
+	void decrement();
+	void signForm(Form & Fm);
+	~Bureaucrat();
+	class GradeTooHighException : public std::exception
+	{
+		public:
+		virtual const char * what() const throw();
+	};
+	class GradeTooLowException : public std::exception
+	{
+		public:
+		virtual const char * what() const throw();
+	};
+};
+
+std::ostream& operator<<(std::ostream& COUT, const Bureaucrat &bur);
+
+#endif
