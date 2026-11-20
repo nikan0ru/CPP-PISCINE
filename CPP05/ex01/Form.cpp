@@ -1,14 +1,20 @@
 #include "Form.hpp"
 
+const int & Form::validateGrade(const int & grade)
+{
+	if(grade > 150)
+		throw Form::GradeTooLowException();
+	if(grade < 1)
+		throw Form::GradeTooHighException();
+	return grade;
+}
 
 Form::Form(): name("C28"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
 {
 
 }
 
-
-// ADD FUNCTION TO SHECK GRADES BEFORE Assignement
-Form::Form(const std::string &name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(signGrade), requiredExecGrade(execGrade)
+Form::Form(const std::string &name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(validateGrade(signGrade)), requiredExecGrade(validateGrade(execGrade))
 {
 
 }

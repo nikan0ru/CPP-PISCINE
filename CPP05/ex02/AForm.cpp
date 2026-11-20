@@ -1,12 +1,20 @@
 #include "AForm.hpp"
 
+const int & AForm::validateGrade(const int & grade)
+{
+	if(grade > 150)
+		throw AForm::GradeTooLowException();
+	if(grade < 1)
+		throw AForm::GradeTooHighException();
+	return grade;
+}
 
 AForm::AForm(): name("Form 28C"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
 {
 
 }
 
-AForm::AForm(const std::string name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(signGrade), requiredExecGrade(execGrade)
+AForm::AForm(const std::string name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(validateGrade(signGrade)), requiredExecGrade(validateGrade(execGrade))
 {
 
 }
