@@ -4,7 +4,7 @@ CPPFLAGS= -Wall -Wextra -Werror --std=c++98
 
 RM= rm -rf
 
-SRC= main.cpp Bureaucrat.cpp AForm.cpp
+SRC= main.cpp Bureaucrat.cpp AForm.cpp ShrubberyCreationForm.cpp RobotomyRequestForm.cpp PresidentialPardonForm.cpp
 
 OBJ= $(SRC:.cpp=.o)
 
@@ -15,7 +15,7 @@ all: $(NAME)
 $(NAME):$(OBJ)
 	$(CPP) $(CPPFLAGS)  -o $@ $^
 
-%.o: %.cpp Bureaucrat.hpp AForm.hpp
+%.o: %.cpp Bureaucrat.hpp AForm.hpp ShrubberyCreationForm.hpp RobotomyRequestForm.hpp PresidentialPardonForm.hpp
 	$(CPP) $(CPPFLAGS) -c $< -o $@
 
 clean:

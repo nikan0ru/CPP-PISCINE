@@ -14,7 +14,7 @@ AForm::AForm(): name("Form 28C"), isSigned(false), requiredSignGrade(69), requir
 
 }
 
-AForm::AForm(const std::string name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(validateGrade(signGrade)), requiredExecGrade(validateGrade(execGrade))
+AForm::AForm(const std::string &name, const short &signGrade, const short &execGrade):  name(name), isSigned(false), requiredSignGrade(validateGrade(signGrade)), requiredExecGrade(validateGrade(execGrade))
 {
 
 }
@@ -58,6 +58,15 @@ void AForm::beSigned(const Bureaucrat & bur)
 	this->isSigned = true;
 }
 
+void AForm::execve(const Bureaucrat & bur) const
+{
+	if(!this->AFormIsSigned())
+		throw UnsignedFormException();
+	if(bur.getGrade()> this->getExecGrade())
+		throw GradeTooLowException();
+	this->execute(bur);
+}
+
 AForm::~AForm()
 {
 
@@ -81,4 +90,9 @@ const char * AForm::GradeTooHighException::what() const throw()
 const char * AForm::GradeTooLowException::what() const throw()
 {
 	return "Form Grade is too low";
+}
+
+const char * AForm::UnsignedFormException::what() const throw()
+{
+	return "Form is not signed";
 }

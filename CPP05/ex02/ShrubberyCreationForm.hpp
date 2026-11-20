@@ -2,14 +2,16 @@
 #define SHRUB_H
 
 #include "AForm.hpp"
-
+#include <fstream>
 class ShrubberyCreationForm : public AForm
 {
+	public:
 	ShrubberyCreationForm();
+	ShrubberyCreationForm(const std::string &target);
 	ShrubberyCreationForm(const ShrubberyCreationForm & scf);
 	ShrubberyCreationForm &operator=(const ShrubberyCreationForm &scf);
+	void execute(Bureaucrat const & executor) const ;
 	~ShrubberyCreationForm();
-	void execute(Bureaucrat const & executor);
 };
 
 #endif

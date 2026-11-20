@@ -21,6 +21,7 @@ public:
 	void increment();
 	void decrement();
 	void signForm(AForm & Fm);
+	void executeForm(AForm const & form) const;
 	~Bureaucrat();
 	class GradeTooHighException : public std::exception
 	{
