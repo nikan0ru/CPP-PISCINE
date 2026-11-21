@@ -27,7 +27,8 @@ Form::Form(const Form & Fm): name(Fm.getName()), isSigned(Fm.formIsSigned()), re
 
 Form & Form::operator=(const Form & Fm)
 {
-	this->isSigned = Fm.formIsSigned();
+	if(this != &Fm)
+		this->isSigned = Fm.formIsSigned();
 	return *this;
 }
 

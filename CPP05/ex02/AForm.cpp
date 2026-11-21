@@ -9,7 +9,7 @@ const int & AForm::validateGrade(const int & grade)
 	return grade;
 }
 
-AForm::AForm(): name("Form 28C"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
+AForm::AForm(): name("Form"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
 {
 
 }
@@ -27,7 +27,8 @@ AForm::AForm(const AForm & Fm): name(Fm.getName()), isSigned(Fm.AFormIsSigned())
 
 AForm & AForm::operator=(const AForm & Fm)
 {
-	this->isSigned = Fm.AFormIsSigned();
+	if(this != &Fm)
+		this->isSigned = Fm.AFormIsSigned();
 	return *this;
 }
 

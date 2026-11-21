@@ -1,18 +1,27 @@
 #include "ShrubberyCreationForm.hpp"
+#include "PresidentialPardonForm.hpp"
+#include "RobotomyRequestForm.hpp"
 
 int main(void)
 {
 	try
 	{
 		Bureaucrat bob;
-		ShrubberyCreationForm Shruby;
+		ShrubberyCreationForm Shrub;
+		ShrubberyCreationForm Shruby("Shruby");
+		ShrubberyCreationForm Shrubery(Shruby);
+		ShrubberyCreationForm Shrubest = ShrubberyCreationForm("Shruberest");
+		std::cout << Shrub << std::endl;
+		std::cout << Shruby << std::endl;
+		std::cout << Shrubery << std::endl;
+		std::cout << Shrubest << std::endl;
+
 		for (size_t i = 0; i < 40; i++)
 		{
 			bob.increment();
 		}
-		std::cout << Shruby;
-		bob.signForm(Shruby);
-		bob.executeForm(Shruby);
+		// bob.signForm(Shruby);
+		// bob.executeForm(Shruby);
 	}
 	catch(const std::exception& e)
 	{

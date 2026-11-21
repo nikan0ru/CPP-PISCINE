@@ -59,12 +59,13 @@ void Bureaucrat::signForm(AForm & Fm)
 
 }
 
+// ? 
 void Bureaucrat::executeForm(AForm const & Fm) const
 {
 	try
 	{
-		Fm.execve(*this);
-		std::cout << this->getName() << " signed " << Fm.getName() << std::endl;
+		Fm.execute(*this);
+		std::cout << this->getName() << " executed " << Fm.getName() << std::endl;
 	}
 	catch(const std::exception& e)
 	{

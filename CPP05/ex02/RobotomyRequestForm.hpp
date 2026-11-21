@@ -1,0 +1,19 @@
+#ifndef ROBOT_H
+#define ROBOT_H
+
+#include "AForm.hpp"
+
+class RobotomyRequestForm : public AForm
+{
+	private:
+	std::string target;
+	public:
+	RobotomyRequestForm();
+	RobotomyRequestForm(const std::string &target);
+	RobotomyRequestForm(const RobotomyRequestForm & rrf);
+	RobotomyRequestForm &operator=(const RobotomyRequestForm &rrf);
+	void execute(Bureaucrat const & executor) const ;
+	~RobotomyRequestForm();
+};
+
+#endif
