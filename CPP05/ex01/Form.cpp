@@ -1,6 +1,6 @@
 #include "Form.hpp"
 
-const int & Form::validateGrade(const int & grade)
+const short & Form::validateGrade(const short & grade)
 {
 	if(grade > 150)
 		throw Form::GradeTooLowException();
@@ -9,7 +9,7 @@ const int & Form::validateGrade(const int & grade)
 	return grade;
 }
 
-Form::Form(): name("C28"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
+Form::Form(): name("Form"), isSigned(false), requiredSignGrade(69), requiredExecGrade(90)
 {
 
 }
@@ -55,7 +55,7 @@ bool Form::formIsSigned() const
 void Form::beSigned(const Bureaucrat & bur)
 {
 	if(bur.getGrade() > this->getSignGrade())
-		throw Form::GradeTooLowException();
+		throw Bureaucrat::GradeTooLowException();
 	this->isSigned = true;
 }
 

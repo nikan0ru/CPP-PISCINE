@@ -12,7 +12,7 @@ class ShrubberyCreationForm : public AForm
 	ShrubberyCreationForm(const std::string &target);
 	ShrubberyCreationForm(const ShrubberyCreationForm & scf);
 	ShrubberyCreationForm &operator=(const ShrubberyCreationForm &scf);
-	void execute(Bureaucrat const & executor) const ;
+	void execute(Bureaucrat const & executor) const;
 	~ShrubberyCreationForm();
 };
 

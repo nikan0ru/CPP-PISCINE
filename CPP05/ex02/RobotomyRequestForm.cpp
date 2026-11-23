@@ -1,11 +1,11 @@
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm() : AForm("target", 72, 45)
+RobotomyRequestForm::RobotomyRequestForm() : AForm("AForm", 72, 45), target("target")
 {
 
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &rrf): AForm(rrf)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &rrf): AForm(rrf), target(rrf.target)
 {
 
 }
@@ -28,7 +28,8 @@ RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &r
 void RobotomyRequestForm::execute(Bureaucrat const & executor) const
 {
 	(void)executor;
-	std::cout << "Im a tree" ;
+	int number = (rand() % 2) + 1;
+	std::cout << "NUMBER IS :" << number << std::endl;
 }
 
 RobotomyRequestForm::~RobotomyRequestForm()

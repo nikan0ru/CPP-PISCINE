@@ -1,11 +1,11 @@
 #include "PresidentialPardonForm.hpp"
 
-PresidentialPardonForm::PresidentialPardonForm() : AForm("target", 72, 45)
+PresidentialPardonForm::PresidentialPardonForm() : AForm("AForm", 25, 5), target("target")
 {
 
 }
 
-PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &ppf): AForm(ppf)
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &ppf): AForm(ppf), target(ppf.target)
 {
 
 }
@@ -28,7 +28,7 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
 void PresidentialPardonForm::execute(Bureaucrat const & executor) const
 {
 	(void)executor;
-	std::cout << this->target << "has been pardoned by Zaphod Beeblebrox" ;
+	std::cout << this->target << " has been pardoned by Zaphod Beeblebrox" << std::endl ;
 }
 
 PresidentialPardonForm::~PresidentialPardonForm()

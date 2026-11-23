@@ -10,20 +10,22 @@ private:
 	bool isSigned;
 	const short requiredSignGrade;
 	const short requiredExecGrade;
+	protected:
+	virtual void execute(Bureaucrat const & executor) const = 0;
+
 public:
-	const int & validateGrade(const int & grade);
 	AForm();
 	AForm(const AForm & Fm);
 	AForm(const std::string &name, const short &signGrade, const short &execGrade);
 	AForm &operator=(const AForm &Fm);
+	const short &validateGrade(const short & grade);
 	const std::string &getName() const;
 	bool AFormIsSigned() const;
 	const short & getSignGrade() const;
 	const short & getExecGrade() const;
 	void beSigned(const Bureaucrat & bur);
 	void execve(const Bureaucrat & bur) const;
-	virtual void execute(Bureaucrat const & executor) const = 0;
-	~AForm();
+	virtual ~AForm();
 	class GradeTooHighException : public std::exception
 	{
 		public:

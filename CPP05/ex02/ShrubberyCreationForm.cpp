@@ -1,11 +1,11 @@
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : AForm("target", 142, 137)
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("AForm", 142, 137) ,target("target")
 {
 
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &scf): AForm(scf)
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &scf): AForm(scf), target(scf.target)
 {
 
 }
@@ -28,7 +28,20 @@ ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationF
 void ShrubberyCreationForm::execute(Bureaucrat const & executor) const
 {
 	(void)executor;
-	std::cout << "Im a tree" ;
+	std::string filename;
+
+	filename = this->target + "_shrubbery";
+	std::ofstream file(filename.c_str());
+	if(!file.is_open())
+	{
+		throw std::runtime_error("Failed to open " + std::string(filename));
+	}
+	file << "      /\\            /\\            /\\\n"
+		 << "     /  \\          /  \\          /  \\\n"
+		 << "    /    \\        /    \\        /    \\\n"
+		 << "   /______\\      /______\\      /______\\\n"
+		 << "      ||            ||            ||";
+	file.close();
 }
 
 ShrubberyCreationForm::~ShrubberyCreationForm()

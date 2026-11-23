@@ -1,12 +1,26 @@
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 
+const short & Bureaucrat::validateGrade(const short & grade)
+{
+	if(grade > 150)
+		throw Bureaucrat::GradeTooLowException();
+	if(grade < 1)
+		throw Bureaucrat::GradeTooHighException();
+	return grade;
+}
+
 Bureaucrat::Bureaucrat(): name("bob"), grade(100)
 {
 
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat & bur): name(bur.getName()), grade(bur.getGrade())
+{
+
+}
+
+Bureaucrat::Bureaucrat(const std::string &name, const short & grade): name(name), grade(validateGrade(grade))
 {
 
 }
@@ -45,7 +59,7 @@ void Bureaucrat::decrement()
 	this->grade++;
 }
 
-void Bureaucrat::signForm(AForm & Fm)
+void Bureaucrat::signForm(AForm & Fm) const
 {
 	try
 	{
@@ -59,17 +73,16 @@ void Bureaucrat::signForm(AForm & Fm)
 
 }
 
-// ? 
-void Bureaucrat::executeForm(AForm const & Fm) const
+void Bureaucrat::executeForm(AForm & Fm) const
 {
 	try
 	{
-		Fm.execute(*this);
+		Fm.execve(*this);
 		std::cout << this->getName() << " executed " << Fm.getName() << std::endl;
 	}
 	catch(const std::exception& e)
 	{
-		std::cout << this->getName() << " couldn't sign " << Fm.getName() << " because " << e.what() << '.' << std::endl;
+		std::cout << this->getName() << " couldn't execute " << Fm.getName() << " because " << e.what() << '.' << std::endl;
 	}
 
 

@@ -16,12 +16,14 @@ public:
 	Bureaucrat();
 	Bureaucrat(const Bureaucrat & bur);
 	Bureaucrat &operator=(const Bureaucrat & bur);
+	Bureaucrat(const std::string &name, const short & grade);
+	const short &validateGrade(const short & grade);
 	const std::string & getName() const;
 	const short &getGrade() const;
 	void increment();
 	void decrement();
-	void signForm(AForm & Fm);
-	void executeForm(AForm const & form) const;
+	void signForm(AForm & Fm) const;
+	void executeForm(AForm & form) const;
 	~Bureaucrat();
 	class GradeTooHighException : public std::exception
 	{

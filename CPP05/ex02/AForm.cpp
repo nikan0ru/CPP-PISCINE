@@ -1,6 +1,6 @@
 #include "AForm.hpp"
 
-const int & AForm::validateGrade(const int & grade)
+const short & AForm::validateGrade(const short & grade)
 {
 	if(grade > 150)
 		throw AForm::GradeTooLowException();
@@ -55,16 +55,16 @@ bool AForm::AFormIsSigned() const
 void AForm::beSigned(const Bureaucrat & bur)
 {
 	if(bur.getGrade() > this->getSignGrade())
-		throw AForm::GradeTooLowException();
+		throw Bureaucrat::GradeTooLowException();
 	this->isSigned = true;
 }
 
 void AForm::execve(const Bureaucrat & bur) const
 {
 	if(!this->AFormIsSigned())
-		throw UnsignedFormException();
+		throw AForm::UnsignedFormException();
 	if(bur.getGrade()> this->getExecGrade())
-		throw GradeTooLowException();
+		throw Bureaucrat::GradeTooLowException();
 	this->execute(bur);
 }
 

@@ -11,7 +11,7 @@ private:
 	const short requiredSignGrade;
 	const short requiredExecGrade;
 public:
-	const int & validateGrade(const int & grade);
+	const short & validateGrade(const short & grade);
 	Form();
 	Form(const std::string &name, const short &signGrade, const short &execGrade);
 	Form(const Form & Fm);

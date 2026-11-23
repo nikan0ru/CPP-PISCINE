@@ -2,7 +2,7 @@
 #define ROBOT_H
 
 #include "AForm.hpp"
-
+#include <cstdlib>
 class RobotomyRequestForm : public AForm
 {
 	private:
@@ -12,7 +12,7 @@ class RobotomyRequestForm : public AForm
 	RobotomyRequestForm(const std::string &target);
 	RobotomyRequestForm(const RobotomyRequestForm & rrf);
 	RobotomyRequestForm &operator=(const RobotomyRequestForm &rrf);
-	void execute(Bureaucrat const & executor) const ;
+	void execute(Bureaucrat const & executor) const;
 	~RobotomyRequestForm();
 };
 
