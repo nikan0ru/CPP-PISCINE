@@ -6,8 +6,6 @@ int main(void)
 {
 	try
 	{
-		srand(time(NULL)+100);
-
 		Bureaucrat bob;
 		// ShrubberyCreationForm Shrub;
 		// ShrubberyCreationForm Shruby("Shruby");

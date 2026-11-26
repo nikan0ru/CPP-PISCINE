@@ -10,7 +10,7 @@ private:
 	bool isSigned;
 	const short requiredSignGrade;
 	const short requiredExecGrade;
-	protected:
+protected:
 	virtual void execute(Bureaucrat const & executor) const = 0;
 
 public:

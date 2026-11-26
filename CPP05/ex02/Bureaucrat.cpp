@@ -37,7 +37,8 @@ const short &Bureaucrat::getGrade() const
 
 Bureaucrat &Bureaucrat::operator=(const Bureaucrat &bur)
 {
-	this->grade = bur.getGrade();
+	if(this != &bur)
+		this->grade = bur.getGrade();
 	return *this;
 }
 

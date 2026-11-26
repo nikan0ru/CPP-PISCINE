@@ -8,7 +8,7 @@ SRC= main.cpp Bureaucrat.cpp Form.cpp
 
 OBJ= $(SRC:.cpp=.o)
 
-NAME= Form
+NAME= Forms
 
 all: $(NAME)
 
