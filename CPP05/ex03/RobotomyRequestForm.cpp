@@ -7,13 +7,13 @@ void RobotomyRequestForm::seeding()
 {
 	if(Robotomisation == false)
 	{
-		srand(time(NULL));
+		std::srand(std::time(NULL));
 		Robotomisation = true;
 	}
 
 }
 
-RobotomyRequestForm::RobotomyRequestForm() : AForm("AForm", 72, 45), target("target")
+RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45), target("target")
 {
 	seeding();
 }
@@ -41,10 +41,11 @@ RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &r
 void RobotomyRequestForm::execute(Bureaucrat const & executor) const
 {
 	(void)executor;
-	if(rand()% 2 == 0)
+	std::cout << "... Drilling Noises ..." << std::endl;
+	if(std::rand()% 2 == 0)
 		std::cout << this->target << " has been robotomized successfully" << std::endl;
 	else
-		std::cout << "the robotomy failed." << std::endl;
+		std::cout << this->target <<"'s robotomy failed." << std::endl; //
 }
 
 RobotomyRequestForm::~RobotomyRequestForm()

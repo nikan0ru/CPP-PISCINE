@@ -10,7 +10,7 @@ const short & Bureaucrat::validateGrade(const short & grade)
 }
 
 
-Bureaucrat::Bureaucrat(): name("bob"), grade(100)
+Bureaucrat::Bureaucrat(): name("bureaucrat"), grade(100)
 {
 
 }

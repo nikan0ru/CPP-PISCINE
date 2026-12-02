@@ -1,5 +1,5 @@
-#ifndef FORM_HPP
-#define FORM_HPP
+#ifndef AFORM_HPP
+#define AFORM_HPP
 
 #include "Bureaucrat.hpp"
 
@@ -29,17 +29,17 @@ public:
 	class GradeTooHighException : public std::exception
 	{
 		public:
-		virtual const char * what() const throw();
+		const char * what() const throw();
 	};
 	class GradeTooLowException : public std::exception
 	{
 		public:
-		virtual const char * what() const throw();
+		const char * what() const throw();
 	};
 	class UnsignedFormException: public std::exception
 	{
 		public:
-		virtual const char * what() const throw();
+		const char * what() const throw();
 	};
 };
 

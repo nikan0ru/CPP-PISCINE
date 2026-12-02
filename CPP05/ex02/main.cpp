@@ -21,25 +21,22 @@ int main(void)
 		// bob.executeForm(Shruby);
 		// std::cout << "---------------------" << std::endl;
 		RobotomyRequestForm Robo;
-		RobotomyRequestForm Robot("Robot");
-		RobotomyRequestForm Roboto(Robot);
-		RobotomyRequestForm Robotic = RobotomyRequestForm("Roboticnic");
+		// RobotomyRequestForm Robotic = RobotomyRequestForm("Roboticnic");
 
-		std::cout << Robo << std::endl;
-		std::cout << Robot << std::endl;
-		std::cout << Roboto << std::endl;
-		std::cout << Robotic << std::endl;
+		// std::cout << Robo << std::endl;
+		// std::cout << Robot << std::endl;
+		// std::cout << Roboto << std::endl;
+		// std::cout << Robotic << std::endl;
 
-		bob.signForm(Robot);
-		for (size_t i = 0; i < 70; i++)
+		// bob.signForm(Robo);
+		for (size_t i = 0; i < 73; i++)
 		{
 			bob.increment();
 		}
-		std::cout << bob << std::endl;
-		bob.signForm(Robot);
-		bob.executeForm(Robot);
-		bob.executeForm(Robot);
-		bob.executeForm(Robot);
+		// std::cout << bob << std::endl;
+		bob.signForm(Robo);
+		for (int i = 0; i < 10; i++)
+			bob.executeForm(Robo);
 		// std::cout << "---------------------" << std::endl;
 		// PresidentialPardonForm Prez;
 		// PresidentialPardonForm President("President");
@@ -52,14 +49,14 @@ int main(void)
 		// std::cout << Presidentialation << std::endl;
 
 		// bob.signForm(President);
-		// for (size_t i = 0; i < 46; i++)
+		// for (size_t i = 0; i < 20; i++)
 		// {
 		// 	bob.increment();
 		// }
 		// std::cout << bob << std::endl;
 		// bob.signForm(President);
 		// bob.executeForm(President);
-		// for (size_t i = 0; i < 22; i++)
+		// for (size_t i = 0; i < 5; i++)
 		// {
 		// 	bob.increment();
 		// }

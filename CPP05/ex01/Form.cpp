@@ -55,7 +55,7 @@ bool Form::formIsSigned() const
 void Form::beSigned(const Bureaucrat & bur)
 {
 	if(bur.getGrade() > this->getSignGrade())
-		throw Bureaucrat::GradeTooLowException();
+		throw Form::GradeTooLowException();
 	this->isSigned = true;
 }
 

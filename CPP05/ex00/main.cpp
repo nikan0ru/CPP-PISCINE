@@ -5,15 +5,16 @@ int main(void)
 	Bureaucrat bob;
 	try
 	{
-		Bureaucrat Joe("Joe", 151);
-		Bureaucrat jake(bob);
+		Bureaucrat jake("Jake", 44);
 		Bureaucrat George = jake;
 
-		std::cout << jake << std::endl;
-		for (size_t i = 0; i < 100; i++)
+		std::cout << George << std::endl;
+		for (size_t i = 0; i < 15; i++)
 		{
-			jake.increment();
+			George.increment();
 		}
+		std::cout << jake << std::endl;
+		Bureaucrat Joe("Joe", 151);
 	}
 	catch(const std::exception& e)
 	{
