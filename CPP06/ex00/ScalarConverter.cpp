@@ -43,14 +43,14 @@ void handleInt(std::stringstream &convert)
 	int num;
 
 	convert >> num;
-	if (convert.fail())
-	{
-		std::cout << "char: impossible\n"
-				  << "int: impossible\n"
-				  << "float: impossible\n"
-				  << "double: impossible" << std::endl;
-		return;
-	}
+	// if (convert.fail())
+	// {
+	// 	std::cout << "char: impossible\n"
+	// 			  << "int: impossible\n"
+	// 			  << "float: impossible\n"
+	// 			  << "double: impossible" << std::endl;
+	// 	return;
+	// }
 	if (num <= std::numeric_limits<char>::max() && num >= 0)
 	{
 		if (std::isprint(static_cast<unsigned char>(num)))
@@ -167,26 +167,15 @@ bool isNumber(const std::string &literal, double &number)
 
 void handlePseudo(const std::string &literal)
 {
-	char c;
-	int i;
 	float f;
 	double d;
 	char sign;
-	std::string flt;
 
+		std::cout << "char: impossible\n";
+		std::cout << "int: impossible\n";
 	if (literal.find("inf") != std::string::npos)
 	{
 		sign = literal[0] == '-' ? '-' : '+';
-		c = std::numeric_limits<char>::infinity();
-		if (std::numeric_limits<char>::has_infinity)
-			std::cout << "char: '" << c << "'\n";
-		else
-			std::cout << "char: impossible\n";
-		i = std::numeric_limits<int>::infinity();
-		if (std::numeric_limits<int>::has_infinity)
-			std::cout << "int: '" << i << "'\n";
-		else
-			std::cout << "int: impossible\n";
 		f = std::numeric_limits<float>::infinity();
 		if (std::numeric_limits<float>::has_infinity)
 			std::cout << "float: " << sign << f << "f\n";
@@ -200,28 +189,16 @@ void handlePseudo(const std::string &literal)
 	}
 	else if (literal.find("nan") != std::string::npos)
 	{
-		flt = literal.find("f") != std::string::npos ? "f\n" : "\n";
-		sign = literal[0] == '-' ? '-' : '+';
-		c = std::numeric_limits<char>::quiet_NaN();
-		if (std::numeric_limits<char>::has_quiet_NaN)
-			std::cout << "char: '" << c << "'\n";
-		else
-			std::cout << "char:  impossible\n";
-		i = std::numeric_limits<int>::quiet_NaN();
-		if (std::numeric_limits<int>::has_quiet_NaN)
-			std::cout << "int:  '" << i << "'\n";
-		else
-			std::cout << "int:  impossible\n";
 		f = std::numeric_limits<float>::quiet_NaN();
 		if (std::numeric_limits<float>::has_quiet_NaN)
-			std::cout << "float:  " << f << "f\n";
+			std::cout << "float: " << f << "f\n";
 		else
 			std::cout << "float:  impossible\n";
 		d = std::numeric_limits<double>::quiet_NaN();
 		if (std::numeric_limits<double>::has_quiet_NaN)
-			std::cout << "double:  " << d << '\n';
+			std::cout << "double: " << d << '\n';
 		else
-			std::cout << "double:  impossible\n";
+			std::cout << "double: impossible\n";
 	}
 }
 
