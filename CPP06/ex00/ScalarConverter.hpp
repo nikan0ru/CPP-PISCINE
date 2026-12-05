@@ -6,11 +6,11 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
-#include <cerrno>
 #include <limits>
-#include <cmath>
-#include <cstring>
 #include <sstream>
+#include <cstring>
+#include <cerrno>
+#include <cctype>
 class ScalarConverter
 {
 	private:
@@ -22,10 +22,9 @@ class ScalarConverter
 	static void convert(const std::string &literal);
 
 };
-	void trimSpaces(std::string &literal);
 	void handleChar(const char & c);
-	void handleDouble(double &num);
-	void handleFloat(float &num);
-	void handleInt(int &num);
+	void handleDouble(std::string &literal);
+	void handleFloat(std::stringstream &convert);
+	void handleInt(std::stringstream &convert);
 
 #endif
