@@ -8,8 +8,6 @@ int main(int argc, char const *argv[])
 			throw std::runtime_error("No argument found");
 		else if (argc != 2 )
 			throw std::runtime_error("too many arguments");
-		else if( std::strlen(argv[1]) == 0)
-			throw std::runtime_error("invalid literal");
 		std::string literal = argv[1];
 		ScalarConverter::convert(literal);
 	}
