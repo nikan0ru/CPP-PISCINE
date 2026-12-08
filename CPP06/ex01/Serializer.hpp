@@ -1,16 +1,21 @@
 #ifndef SERIAL_HPP
 #define SERIAL_HPP
 
+#include <iostream>
+#include <exception>
+#include <stdint.h>
+#include "Data.hpp"
 
 class Serializer
 {
 private:
-	/* data */
-public:
-	Serializer(/* args */);
+	Serializer();
 	Serializer(const Serializer & s);
 	Serializer & operator=(const Serializer & s);
 	~Serializer();
+public:
+	static uintptr_t serialize(Data* ptr);
+	static Data* deserialize(uintptr_t raw);
 };
 
 

@@ -69,14 +69,8 @@ void handleInt(std::stringstream &convert, std::string & literal)
 	}
 	else
 		std::cout << "char: impossible" << "\n";
-	if (num <= std::numeric_limits<int>::max() && num >= std::numeric_limits<int>::min())
-		std::cout << "int: " << static_cast<int>(num) << "\n";
-	else
-		std::cout << "int: impossible" << "\n";
-	if (num <= std::numeric_limits<float>::max() && num >= -std::numeric_limits<float>::max())
-		std::cout << "float: " << static_cast<float>(num) << "f\n";
-	else
-		std::cout << "float: impossible" << "\n";
+	std::cout << "int: " << static_cast<int>(num) << "\n";
+	std::cout << "float: " << static_cast<float>(num) << "f\n";
 	std::cout << "double: " << static_cast<double>(num) << std::endl;
 }
 
@@ -105,10 +99,7 @@ void handleFloat(std::stringstream &convert, std::string &literal)
 		std::cout << "int: " << static_cast<int>(num) << "\n";
 	else
 		std::cout << "int: impossible" << "\n";
-	if (num <= std::numeric_limits<float>::max() && num >= -std::numeric_limits<float>::max())
-		std::cout << "float: " << static_cast<float>(num) << "f\n";
-	else
-		std::cout << "float: impossible" << "\n";
+	std::cout << "float: " << static_cast<float>(num) << "f\n";
 	std::cout << "double: " << static_cast<double>(num) << std::endl;
 }
 
@@ -119,7 +110,7 @@ void handleDouble(std::string &literal)
 
 	errno = 0;
 	num = std::strtod(literal.c_str(), &end);
-	if (*end != '\0' || errno == ERANGE)
+	if (*end != '\0' )
 	{
 		std::cout << "char: impossible\n"
 				  << "int: impossible\n"
@@ -140,10 +131,7 @@ void handleDouble(std::string &literal)
 		std::cout << "int: " << static_cast<int>(num) << "\n";
 	else
 		std::cout << "int: impossible" << "\n";
-	if (num <= std::numeric_limits<float>::max() && num >= -std::numeric_limits<float>::max())
-		std::cout << "float: " << static_cast<float>(num) << "f\n";
-	else
-		std::cout << "float: impossible" << "\n";
+	std::cout << "float: " << static_cast<float>(num) << "f\n";
 	std::cout << "double: " << static_cast<double>(num) << std::endl;
 }
 
@@ -158,8 +146,7 @@ void handlePseudo(const std::string &literal)
 	if (literal.find("inf") != std::string::npos)
 	{
 		sign = literal[0] == '-' ? '-' : '+';
-		f = std::numeric_limits<float>::infinity();
-		if (std::numeric_limits<float>::has_infinity)
+		if (f == std::numeric_limits<float>::infinity())
 			std::cout << "float: " << sign << f << "f\n";
 		else
 			std::cout << "float: impossible\n";
