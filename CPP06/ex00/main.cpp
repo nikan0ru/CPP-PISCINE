@@ -2,6 +2,9 @@
 
 int main(int argc, char const *argv[])
 {
+	// char reminderlol;
+
+	// the code missing something in inf and nan take a look at other handles for good measure uninitialized value compar
 	try
 	{
 		if (argc <= 1)

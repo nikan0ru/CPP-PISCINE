@@ -110,7 +110,7 @@ void handleDouble(std::string &literal)
 
 	errno = 0;
 	num = std::strtod(literal.c_str(), &end);
-	if (*end != '\0' )
+	if (*end != '\0' || errno == ERANGE)
 	{
 		std::cout << "char: impossible\n"
 				  << "int: impossible\n"
@@ -139,31 +139,30 @@ void handlePseudo(const std::string &literal)
 {
 	float f;
 	double d;
-	char sign;
 
 	std::cout << "char: impossible\n";
 	std::cout << "int: impossible\n";
 	if (literal.find("inf") != std::string::npos)
 	{
-		sign = literal[0] == '-' ? '-' : '+';
-		if (f == std::numeric_limits<float>::infinity())
-			std::cout << "float: " << sign << f << "f\n";
+		f = std::strtod(literal.c_str(), NULL );
+		if (std::numeric_limits<float>::has_infinity)
+			std::cout << "float: " << f << "f\n";
 		else
 			std::cout << "float: impossible\n";
-		d = std::numeric_limits<double>::infinity();
+		d = std::strtod(literal.c_str(), NULL);
 		if (std::numeric_limits<double>::has_infinity)
-			std::cout << "double: " << sign << d << '\n';
+			std::cout << "double: " << d << '\n';
 		else
 			std::cout << "double: impossible\n";
 	}
 	else if (literal.find("nan") != std::string::npos)
 	{
-		f = std::numeric_limits<float>::quiet_NaN();
+		f = std::strtod(literal.c_str(), NULL);
 		if (std::numeric_limits<float>::has_quiet_NaN)
 			std::cout << "float: " << f << "f\n";
 		else
 			std::cout << "float: impossible\n";
-		d = std::numeric_limits<double>::quiet_NaN();
+		d = std::strtod(literal.c_str(), NULL);
 		if (std::numeric_limits<double>::has_quiet_NaN)
 			std::cout << "double: " << d << '\n';
 		else
