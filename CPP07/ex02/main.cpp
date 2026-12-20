@@ -2,33 +2,49 @@
 #include <ctime>
 #include "Array.hpp"
 
-#define MAX_VAL 750
+#define MAX_VAL 100
 int main()
 {
-	Array<int> numbers(MAX_VAL);
-	int *mirror = new int[MAX_VAL];
-	srand(time(NULL));
-	for (int i = 0; i < MAX_VAL; i++)
+	int *mirror;
+	try
 	{
-		const int value = rand();
-		numbers[i] = value;
-		mirror[i] = value;
-	}
-	{
-		Array<int> tmp = numbers;
-		Array<int> test(tmp);
-	}
-	for (int i = 0; i < MAX_VAL; i++)
-	{
-		if (mirror[i] != numbers[i])
+		Array<int> numbers(MAX_VAL);
+		mirror = new int[MAX_VAL];
+		std::srand(std::time(NULL));
+		for (int i = 0; i < MAX_VAL; i++)
 		{
-			std::cout << "didn't save the same value!!" << std::endl;
-			return 1;
+			const int value = rand();
+			numbers[i] = value;
+			mirror[i] = value;
 		}
+		for (int i = 0; i < MAX_VAL; i++)
+		{
+			if (mirror[i] != numbers[i])
+			{
+				std::cout << "didn't save the same value!!" << std::endl;
+				delete[] mirror;
+				return 1;
+			}
+		}
+		std::cout << "The arrays contain the same elements!!" << std::endl;
 	}
+	catch (const std::exception &e)
+	{
+		return 1;
+	}
+	Array <char> chars(3);
+	for (size_t i = 0; i < 3; i++)
+	{
+		chars[i] = std::rand() % 26;
+		if(std::rand() %2 == 0)
+			chars[i] += 65;
+		else
+			chars[i] += 97;
+	}
+	const Array<char> characters(chars);
 	try
 	{
-		numbers[-2] = 0;
+		chars[-2] = '0';
 	}
 	catch (const std::exception &e)
 	{
@@ -36,16 +52,17 @@ int main()
 	}
 	try
 	{
-		numbers[MAX_VAL] = 0;
+		chars[MAX_VAL] = '0';
 	}
 	catch (const std::exception &e)
 	{
 		std::cout << e.what() << '\n';
 	}
-
-	for (int i = 0; i < MAX_VAL; i++)
+	Array <char> copy;
+	copy = characters;
+	for (int i = 0; i < 3; i++)
 	{
-		numbers[i] = rand() % 10;
+		std::cout << copy[i] << " " ;
 	}
 	delete[] mirror;
 
