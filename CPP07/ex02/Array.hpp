@@ -38,25 +38,38 @@ public:
 			throw;
 		}
 	}
-	Array(const Array & other)
+	Array(const Array &other)
 	{
-		*this = other;
+		try
+		{
+			this->array = new T[other.ArraySize]();
+			this->ArraySize = other.ArraySize;
+			for (size_t i = 0; i < ArraySize; i++)
+			{
+				this->array[i] = other.array[i];
+			}
+		}
+		catch (const std::bad_alloc &e)
+		{
+			std::cout << "Failed to allocate Array with size of " << other.ArraySize << '\n';
+			throw;
+		}
 	}
 	Array &operator=(const Array &other)
 	{
 		if (this != &other)
 		{
-			delete[] this->array;
-			ArraySize = 0;
+			T * temp;
 			try
 			{
-				this->array = new T[other.ArraySize]();
+				temp = new T[other.ArraySize]();
 				this->ArraySize = other.ArraySize;
 				for (size_t i = 0; i < ArraySize; i++)
 				{
-					this->array[i] = other.array[i];
+					temp[i] = other.array[i];
 				}
-
+				delete[] this->array;
+				this->array = temp;
 			}
 			catch (const std::bad_alloc &e)
 			{
@@ -72,6 +85,12 @@ public:
 		return this->ArraySize;
 	}
 	T &operator[](unsigned int index)
+	{
+		if (index >= this->ArraySize)
+			throw std::out_of_range("Invalid Array Index");
+		return this->array[index];
+	}
+	const T &operator[](unsigned int index) const
 	{
 		if (index >= this->ArraySize)
 			throw std::out_of_range("Invalid Array Index");

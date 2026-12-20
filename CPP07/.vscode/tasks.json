@@ -5,13 +5,7 @@
 			"type": "shell",
 			"label": "makefile",
 			"command": "/usr/bin/make",
-			"args": [
-				"-fdiagnostics-color=always",
-				"-g",
-				"${file}",
-				"-o",
-				"${fileDirname}\\${fileBasenameNoExtension}"
-			],
+			"args": [],
 			"options": {
 				"cwd": "${fileDirname}"
 			},
@@ -22,7 +16,6 @@
 				"kind": "build",
 				"isDefault": true
 			},
-			"detail": "compiler: C:\\MinGW\\bin\\g++.exe"
 		}
 	]
 }

@@ -7,9 +7,10 @@
 		{
 			"name": "(gdb) Attach",
 			"type": "cppdbg",
-			"request": "attach",
-			"program": "enter program name, for example ${workspaceFolder}/a.exe",
+			"request": "launch",
+			"program": "${fileDirname}/Array",
 			"MIMode": "gdb",
+			"cwd": "${fileDirname}",
 			"preLaunchTask": "makefile",
 			"miDebuggerPath": "/usr/bin/gdb",
 			"setupCommands": [
