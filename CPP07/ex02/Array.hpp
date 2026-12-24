@@ -59,7 +59,7 @@ public:
 	{
 		if (this != &other)
 		{
-			T * temp;
+			T *temp;
 			try
 			{
 				temp = new T[other.ArraySize]();
@@ -77,7 +77,6 @@ public:
 				throw;
 			}
 		}
-
 		return *this;
 	}
 	const unsigned int &size() const

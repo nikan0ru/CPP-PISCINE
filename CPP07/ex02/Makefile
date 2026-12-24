@@ -1,6 +1,6 @@
 CPP=c++
 
-CPPFLAGS= -Wall -Wextra -Werror -g -fsanitize=address,undefined -std=c++98
+CPPFLAGS= -Wall -Wextra -Werror  -std=c++98
 
 RM= rm -rf
 
