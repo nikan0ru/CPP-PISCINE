@@ -131,7 +131,10 @@ void handleDouble(std::string &literal)
 		std::cout << "int: " << static_cast<int>(num) << "\n";
 	else
 		std::cout << "int: impossible" << "\n";
-	std::cout << "float: " << static_cast<float>(num) << "f\n";
+	if (num <= std::numeric_limits<float>::max() && num >= -std::numeric_limits<float>::max())
+		std::cout << "float: " << static_cast<float>(num) << "f\n";
+	else
+		std::cout << "float: impossible" << "\n";
 	std::cout << "double: " << static_cast<double>(num) << std::endl;
 }
 

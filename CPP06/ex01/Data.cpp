@@ -30,4 +30,3 @@ Data::~Data()
 {
 	delete this->iptr;
 }
-

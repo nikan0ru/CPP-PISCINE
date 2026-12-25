@@ -14,7 +14,8 @@ int main()
 				  << restoredData->d << '\n'
 				  << restoredData->data << '\n'
 				  << *restoredData->iptr << '\n'
-				  << "is same pointer ? " <<(restoredData->iptr == myData.iptr ? "true": "false")<< std::endl;
+				  << "is same pointer ? " <<(restoredData == &myData ? "true": "false")<< std::endl
+				  << "is same pointer data ? " <<(restoredData->iptr == myData.iptr ? "true": "false")<< std::endl;
 
 	}
 	catch(const std::exception& e)
